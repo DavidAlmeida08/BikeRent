@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "../headers/main.h"
 #include "../headers/instalation.h"
 #include "../headers/utils.h"
@@ -42,4 +43,45 @@ BIKE* create_bike_array(FILE* installation_file, unsigned int* out_count) {
     // Set count variable with the number of bikes registred
     *out_count = count;
     return arr;
+}
+
+/**
+  @brief Reads tariff data from the installation file and populates the FEE structs for each bike type.
+  @param instalation_file Pointer to the tariff installation file opened in read mode.
+  @param btt_fee Pointer to the FEE struct for BTT bikes.
+  @param estrada_fee Pointer to the FEE struct for ESTRADA bikes.
+  @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
+  @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
+*/
+void create_fees(FILE* instalation_file, FEE* btt_fee, FEE* estrada_fee,
+            FEE* infantil_fee, FEE* eletrica_fee) {
+
+    char line[256];
+    char type[MAX_TYPE_LEN];
+    float hourly = 0.0f;
+    float daily = 0.0f;
+
+    while (fgets(line, sizeof(line), instalation_file) != NULL) {
+        if (sscanf(line, "%s %f %f", type, &hourly, &daily) != 3) {
+            continue;
+        }
+
+        // Chose target based on type read in the file
+        FEE* target = NULL;
+        if (strcmp(type, "BTT") == 0) {
+            target = btt_fee;
+        } else if (strcmp(type, "ESTRADA") == 0) {
+            target = estrada_fee;
+        } else if (strcmp(type, "INFANTIL") == 0) {
+            target = infantil_fee;
+        } else if (strcmp(type, "ELETRICA") == 0) {
+            target = eletrica_fee;
+        }
+
+        // Set struct fields with the values from the file
+        if (target != NULL) {
+            target->hourly_price = hourly;
+            target->dayly_price = daily;
+        }
+    }
 }

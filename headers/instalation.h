@@ -7,5 +7,7 @@
 #define INITIAL_LINE_BIKE 3   // iNitial line for the Bike instalation file
 
 BIKE* create_bike_array(FILE* instalation_file, unsigned int* out_count);
+void create_fees(FILE* instalation_file , FEE* btt_fee, FEE* estrada_fee, 
+            FEE* infantil_fee, FEE* eletrica_fee);
 
 #endif

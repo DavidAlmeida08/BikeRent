@@ -15,4 +15,10 @@ typedef struct{
     char state;
 } BIKE;
 
+typedef struct {
+    float hourly_price;
+    float dayly_price;
+} FEE;
+
+
 #endif // BIKERENT_H

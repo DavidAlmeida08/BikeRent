@@ -21,3 +21,4 @@ FILE* safe_fopen(char* path, char* mode) {
 
     return f;
 }
+

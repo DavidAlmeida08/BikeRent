@@ -5,7 +5,7 @@
 #include "../headers/instalation.h"
 
 
-int main() {
+int main(void) {
     // Run instalation
     unsigned int bike_count = 0;
 

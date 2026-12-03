@@ -19,7 +19,7 @@ BIKE* create_bike_array(FILE* installation_file, unsigned int* out_count) {
     unsigned int count = 0;   // Array index
 
     while (fgets(line, sizeof(line), installation_file) != NULL) {
-        if (current < INITIAL_LINE) {
+        if (current < INITIAL_LINE_BIKE) {
             current++;
             continue;
         }

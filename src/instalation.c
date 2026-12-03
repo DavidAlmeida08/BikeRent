@@ -1,14 +1,22 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "../headers/main.h"
 #include "../headers/instalation.h"
 #include "../headers/utils.h"
 
-BIKE* create_bike_array(FILE* installation_file) {
+
+/**
+  @brief Reads bike data from the installation file and creates an array of BIKE structs.
+  @param installation_file Pointer to the installation file opened in read mode.
+  @param out_count Pointer where the total number of successfully read bikes will be stored.
+  @return BIKE* Pointer to the dynamically allocated array, or NULL if any parameter is invalid.
+*/
+BIKE* create_bike_array(FILE* installation_file, unsigned int* out_count) {
+    // Allocate space for the array of BIKE structs
     BIKE* arr = (BIKE*)safe_allocation(MAX_CAPACITY * sizeof(BIKE));
+    
     char line[256];
     unsigned int current = 1;
-    unsigned int count = 0;   // índice real no array
+    unsigned int count = 0;   // Array index
 
     while (fgets(line, sizeof(line), installation_file) != NULL) {
         if (current < INITIAL_LINE) {
@@ -17,41 +25,21 @@ BIKE* create_bike_array(FILE* installation_file) {
         }
 
         if (count >= MAX_CAPACITY) {
-            printf("Erro: numero de bicicletas excede CAPACIDADE_MAX.\n");
+            printf("Max bike number exceeded\n");
             break;
         }
 
-        // Remove o '\n' do fim da linha, se existir
-        line[strcspn(line, "\n")] = '\0';
-
-        // Divide a linha pelos espaços/tabs
-        char* token = strtok(line, " \t");
-        if (token == NULL) {
-            current++;
-            continue;   // salta linhas vazias
-        }
-
-        int id = atoi(token);
-
-        token = strtok(NULL, " \t");
-        if (token == NULL) {
+        // Scan elementes of the line(id, type, state) into the struct
+        if (sscanf(line, "%d %s %c", &arr[count].id, arr[count].type, &arr[count].state) != 3) {
             current++;
             continue;
         }
-        // Aloca memória própria para o tipo (char* na struct)
-        char* type = (char*)safe_allocation(strlen(token) + 1);
-        strcpy(type, token);
-
-        token = strtok(NULL, " \t");
-        char state = (token != NULL) ? token[0] : '\0';
-
-        arr[count].id = id;
-        arr[count].type = type;
-        arr[count].state = state;
 
         count++;
         current++;
     }
 
+    // Set count variable with the number of bikes registred
+    *out_count = count;
     return arr;
 }

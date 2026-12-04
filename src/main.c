@@ -21,6 +21,7 @@ int main(void) {
 
     FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
     create_fees(fees_instalation, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+    fclose(fees_instalation);
 
     // Main loop
     int option = DEFAULT_VALUE;

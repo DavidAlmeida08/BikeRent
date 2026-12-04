@@ -33,7 +33,7 @@ FILE* safe_fopen(char* path, char* mode) {
     return f;
 }
 
-void print_menu (void){
+void print_menu(void) {
     printf("-----BIKE RENT-----\n");
     printf("-------MENU-------\n");
     printf("------ALUGUER------\n");
@@ -50,10 +50,16 @@ void print_menu (void){
     printf("[10]- Veículo em tendência numa determinada data\n");
     printf("[11]- Média-prazo de aluguer\n");
     printf("-----GUARDAR-----\n");
-    printf("[A]- Listagem da frota com o seu respetivo estado\n");
-    printf("[B]- Listagem das reversas concluidas do dia à sua escolha\n");
-    printf("[C]- Listagem das reservas por concluir do dia à sua escolha\n");
+    printf("[12]- Listagem da frota com o seu respetivo estado\n");
+    printf("[13]- Listagem das reservas concluidas do dia à sua escolha\n");
+    printf("[14]- Listagem das reservas por concluir do dia à sua escolha\n");
     printf("-----FIM DO MENU-----\n");
     printf("[0]- Sair da BIKE RENT\n\n");
-    printf("Opção escolhida: ");
+    printf("Opção: ");
+}
+
+int print_bikes(void) {
+    printf("Bicicletas Disponíveis: \n");
+    printf("Bicicletas Alugadas: \n");
+    printf("Bicicletas em Manutenção: \n");
 }

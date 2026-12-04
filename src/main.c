@@ -15,8 +15,10 @@ int main(void) {
     // Checking if it's the first time running the program
     FILE* config_file = safe_fopen(CONFIG_TXT, "w");
     
-    int first_run;
-    
+    char first_run[10], line[10];
+    fgets(line, sizeof(line), config_file);
+    sscanf(line, "%s", &first_run);
+    printf("Line read from config file: %s\n", first_run);
     fclose(config_file);
     
     // Run instalation

@@ -3,6 +3,7 @@
 
 #define BICICLETAS_INSTALATION_TXT "./instalation_files/Bicicletas_instalacao.txt"
 #define TARIFARIO_INSTALATION_TXT "./instalation_files/Tarifario_instalacao.txt"
+#define CONFIG_TXT "./confing.txt"
 
 #define MAX_CAPACITY 50   //30+(92%5)*10 -- NN=(35091+35092+35094)%100= 92
 #define DAILY_LIMIT 8   //6+(92%3) 

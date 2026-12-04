@@ -12,6 +12,13 @@ int main(void) {
     FEE infantil_fee;
     FEE eletrica_fee; 
 
+    // Checking if it's the first time running the program
+    FILE* config_file = safe_fopen(CONFIG_TXT, "w");
+    
+    int first_run;
+    
+    fclose(config_file);
+    
     // Run instalation
     unsigned int bike_count = 0;
 

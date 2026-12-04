@@ -8,6 +8,7 @@
 #define DAILY_LIMIT 8   //6+(92%3) 
 #define LONG_TERM_DISCOUNT 5   //5+(92%4)*5
 #define MAX_TYPE_LEN 10
+#define DEFAULT_VALUE 100000   // Default value to init option variable
 
 typedef struct{
     int id;

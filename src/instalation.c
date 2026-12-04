@@ -25,10 +25,7 @@ BIKE* create_bike_array(FILE* installation_file, unsigned int* out_count) {
             continue;
         }
 
-        if (count >= MAX_CAPACITY) {
-            printf("Max bike number exceeded\n");
-            break;
-        }
+        if (count >= MAX_CAPACITY) break;
 
         // Scan elementes of the line(id, type, state) into the struct
         if (sscanf(line, "%d %s %c", &arr[count].id, arr[count].type, &arr[count].state) != 3) {

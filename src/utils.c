@@ -34,8 +34,7 @@ FILE* safe_fopen(char* path, char* mode) {
 }
 
 void print_menu(void) {
-    printf("-----BIKE RENT-----\n");
-    printf("-------MENU-------\n");
+    printf("\n-----BIKE RENT MENU-----\n\n");
     printf("------ALUGUER------\n");
     printf("[1]- Realizar aluguer de bicicleta\n");
     printf("[2]- Alterar aluguer já feito\n");
@@ -58,7 +57,7 @@ void print_menu(void) {
     printf("Opção: ");
 }
 
-int print_bikes(void) {
+void print_bikes(void) {
     printf("Bicicletas Disponíveis: \n");
     printf("Bicicletas Alugadas: \n");
     printf("Bicicletas em Manutenção: \n");

@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "../headers/main.h"
 #include "../headers/utils.h"
 #include "../headers/instalation.h"
@@ -13,24 +14,34 @@ int main(void) {
     FEE eletrica_fee; 
 
     // Checking if it's the first time running the program
-    FILE* config_file = safe_fopen(CONFIG_TXT, "w");
+    char first_run[10];
     
-    char first_run[10], line[10];
-    fgets(line, sizeof(line), config_file);
-    sscanf(line, "%s", &first_run);
-    printf("Line read from config file: %s\n", first_run);
+    FILE* config_file = safe_fopen(CONFIG_TXT, "r");
+    fgets(first_run, sizeof(first_run), config_file);
     fclose(config_file);
-    
+
     // Run instalation
-    unsigned int bike_count = 0;
+    if (strcmp(first_run, "false") == 0) {
+        unsigned int bike_count = 0;
 
-    FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
-    bike_array = create_bike_array(bike_instalation, &bike_count);
-    fclose(bike_instalation);
+        FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
+        bike_array = create_bike_array(bike_instalation, &bike_count);
+        fclose(bike_instalation);
 
-    FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
-    create_fees(fees_instalation, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
-    fclose(fees_instalation);
+        FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
+        create_fees(fees_instalation, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+        fclose(fees_instalation);
+
+        // Update the value in the config value
+        FILE* config_file = safe_fopen(CONFIG_TXT, "w");
+        fprintf(config_file, "true");
+        fclose(config_file);
+        printf("Instalation complete\n");
+
+    // Get stored data
+    } else {
+        printf("Get data complete\n");
+    }
 
     // Main loop
     int option = DEFAULT_VALUE;

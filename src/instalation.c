@@ -5,6 +5,24 @@
 #include "../headers/utils.h"
 
 
+void run_instalation(BIKE* bike_array, FEE* btt_fee, FEE* estrada_fee,
+            FEE* infantil_fee, FEE* eletrica_fee) {
+
+    FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
+    bike_array = create_bike_array(bike_instalation);
+    fclose(bike_instalation);
+
+    FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
+    create_fees(fees_instalation, btt_fee, estrada_fee, infantil_fee, eletrica_fee);
+    fclose(fees_instalation);
+
+    // Update the value in the config value
+    FILE* config_file = safe_fopen(CONFIG_TXT, "w");
+    fprintf(config_file, "true");
+    fclose(config_file);
+    printf("Instalation complete\n");
+}
+
 /**
   @brief Reads bike data from the installation file and creates an array of BIKE structs.
   @param installation_file Pointer to the installation file opened in read mode.

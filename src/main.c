@@ -21,26 +21,10 @@ int main(void) {
     fclose(config_file);
 
     // Run instalation
-    if (strcmp(first_run, "false") == 0) {
-
-        FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
-        bike_array = create_bike_array(bike_instalation);
-        fclose(bike_instalation);
-
-        FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
-        create_fees(fees_instalation, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
-        fclose(fees_instalation);
-
-        // Update the value in the config value
-        FILE* config_file = safe_fopen(CONFIG_TXT, "w");
-        fprintf(config_file, "true");
-        fclose(config_file);
-        printf("Instalation complete\n");
-
-    // Get stored data
-    } else {
-        printf("Get data complete\n");
-    }
+    if (strcmp(first_run, "false") == 0) run_instalation
+        (bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+    
+    else printf("Get data complete\n");
 
     // Main loop
     int option = DEFAULT_VALUE;

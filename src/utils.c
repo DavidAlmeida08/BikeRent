@@ -33,6 +33,9 @@ FILE* safe_fopen(char* path, char* mode) {
     return f;
 }
 
+/**
+  @brief Prints the main Bike Rent menu options to standard output.
+*/
 void print_menu(void) {
     printf("\n-----BIKE RENT MENU-----\n\n");
     printf("------ALUGUER------\n");
@@ -57,6 +60,9 @@ void print_menu(void) {
     printf("Opção: ");
 }
 
+/**
+  @brief Prints the bike status summary headers to standard output.
+*/
 void print_bikes(void) {
     printf("Bicicletas Disponíveis: \n");
     printf("Bicicletas Alugadas: \n");

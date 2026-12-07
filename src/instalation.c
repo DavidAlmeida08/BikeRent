@@ -5,11 +5,19 @@
 #include "../headers/utils.h"
 
 
-void run_instalation(BIKE* bike_array, FEE* btt_fee, FEE* estrada_fee,
+/**
+  @brief Runs the initial installation by loading bikes and fees from files and updating config.txt.
+  @param bike_array Pointer to the BIKE array pointer to be allocated and populated.
+  @param btt_fee Pointer to the FEE struct for BTT bikes.
+  @param estrada_fee Pointer to the FEE struct for ESTRADA bikes.
+  @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
+  @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
+*/
+void run_instalation(BIKE** bike_array, FEE* btt_fee, FEE* estrada_fee,
             FEE* infantil_fee, FEE* eletrica_fee) {
 
     FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
-    bike_array = create_bike_array(bike_instalation);
+    *bike_array = create_bike_array(bike_instalation);
     fclose(bike_instalation);
 
     FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");

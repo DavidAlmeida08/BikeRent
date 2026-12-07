@@ -7,7 +7,7 @@
 
 
 int main(void) {
-    BIKE* bike_array;
+    BIKE* bike_array = NULL;
     FEE btt_fee;
     FEE estrada_fee;
     FEE infantil_fee;
@@ -22,7 +22,7 @@ int main(void) {
 
     // Run instalation
     if (strcmp(first_run, "false") == 0) run_instalation
-        (bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+        (&bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
     
     else printf("Get data complete\n");
 

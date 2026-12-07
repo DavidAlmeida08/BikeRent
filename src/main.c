@@ -23,12 +23,11 @@ int main(void) {
     // Run instalation
     if (strcmp(first_run, "false") == 0) run_instalation
         (&bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
-    
     else printf("Get data complete\n");
 
     // Main loop
-    int option = DEFAULT_VALUE;
-    while (option != 0) {
+    int option;
+    do {
         print_menu();
         scanf("%d", &option);
 
@@ -65,8 +64,8 @@ int main(void) {
             default:
                 printf("Introduza uma opção válida.\n");
                 break;
-        }
-    }
+        }  
+    } while (option != 0);
     printf("\nAté breve!!\n");
 
     // Save Data

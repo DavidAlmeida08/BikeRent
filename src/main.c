@@ -22,10 +22,9 @@ int main(void) {
 
     // Run instalation
     if (strcmp(first_run, "false") == 0) {
-        unsigned int bike_count = 0;
 
         FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
-        bike_array = create_bike_array(bike_instalation, &bike_count);
+        bike_array = create_bike_array(bike_instalation);
         fclose(bike_instalation);
 
         FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");

@@ -11,7 +11,7 @@
   @param out_count Pointer where the total number of successfully read bikes will be stored.
   @return BIKE* Pointer to the dynamically allocated array, or NULL if any parameter is invalid.
 */
-BIKE* create_bike_array(FILE* installation_file, unsigned int* out_count) {
+BIKE* create_bike_array(FILE* installation_file) {
     // Allocate space for the array of BIKE structs
     BIKE* arr = (BIKE*)safe_allocation(MAX_CAPACITY * sizeof(BIKE));
     
@@ -37,8 +37,6 @@ BIKE* create_bike_array(FILE* installation_file, unsigned int* out_count) {
         current++;
     }
 
-    // Set count variable with the number of bikes registred
-    *out_count = count;
     return arr;
 }
 

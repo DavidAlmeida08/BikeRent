@@ -4,9 +4,11 @@
 #include <stdio.h>
 #include "../headers/main.h"
 
-#define INITIAL_LINE_BIKE 3   // iNitial line for the Bike instalation file
+#define INITIAL_LINE_BIKE 3   // initial line for the Bike instalation file
 
-BIKE* create_bike_array(FILE* instalation_file, unsigned int* out_count);
+void run_instalation();
+
+BIKE* create_bike_array(FILE* instalation_file);
 void create_fees(FILE* instalation_file , FEE* btt_fee, FEE* estrada_fee, 
             FEE* infantil_fee, FEE* eletrica_fee);
 

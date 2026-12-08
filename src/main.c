@@ -4,7 +4,7 @@
 #include "../headers/main.h"
 #include "../headers/utils.h"
 #include "../headers/instalation.h"
-
+#include "../headers/save.h"
 
 int main(void) {
     BIKE* bike_array = NULL;
@@ -69,6 +69,8 @@ int main(void) {
     printf("\nAté breve!!\n");
 
     // Save Data
+    save_bikes(bike_array);
+    save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
 
     // Cleanup
     free(bike_array);

@@ -1,5 +1,5 @@
 CC=gcc
-CFLAGS=-std=c17 -Wall -pedantic -D_FORTIFY_SOURCE=2 -O0
+CFLAGS=-std=c17 -Wall -pedantic -D_FORTIFY_SOURCE=2 -O0 -fsanitize=address
 LDLIBS=
 
 SRC=src

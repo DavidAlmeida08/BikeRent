@@ -1,8 +1,6 @@
 #ifndef BIKERENT_H
 #define BIKERENT_H
 
-#define BICICLETAS_INSTALATION_TXT "./instalation_files/Bicicletas_instalacao.txt"
-#define TARIFARIO_INSTALATION_TXT "./instalation_files/Tarifario_instalacao.txt"
 #define CONFIG_TXT "./config.txt"
 
 #define MAX_CAPACITY 50   //30+(92%5)*10 -- NN=(35091+35092+35094)%100= 92

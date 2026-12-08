@@ -17,13 +17,13 @@ int main(void) {
     char first_run[10];
     
     FILE* config_file = safe_fopen(CONFIG_TXT, "r");
-    fgets(first_run, sizeof(first_run), config_file);
+    fscanf(config_file, "%9s", first_run);
     fclose(config_file);
 
     // Run instalation
-    if (strcmp(first_run, "false") == 0) run_instalation
-        (&bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
-    else printf("Get data complete\n");
+    if (strcmp(first_run, "false") == 0) 
+        run_instalation(&bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+    else printf("Leitura de dados completa\n");
 
     // Main loop
     int option;
@@ -75,3 +75,4 @@ int main(void) {
 
     return 0;
 }
+

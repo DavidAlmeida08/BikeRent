@@ -28,7 +28,7 @@ void run_instalation(BIKE** bike_array, FEE* btt_fee, FEE* estrada_fee,
     FILE* config_file = safe_fopen(CONFIG_TXT, "w");
     fprintf(config_file, "true");
     fclose(config_file);
-    printf("Instalation complete\n");
+    printf("Instalacao completa\n");
 }
 
 /**

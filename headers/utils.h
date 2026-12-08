@@ -1,7 +1,12 @@
+#ifndef UTILS_H
+#define UTILS_H
+
 #include <stdio.h>
 #include "../headers/main.h"
 
-void* safe_allocation(long long size);
-FILE* safe_fopen(char* path, char* mode);
+void* safe_allocation(size_t size);
+FILE* safe_fopen(const char* path, char* mode);
 void print_menu(void);
 void print_bikes(void);
+
+#endif // UTILS_H

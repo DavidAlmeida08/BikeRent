@@ -6,12 +6,14 @@
 #include "../headers/instalation.h"
 #include "../headers/save.h"
 
+
 int main(void) {
     BIKE* bike_array = NULL;
     FEE btt_fee;
     FEE estrada_fee;
     FEE infantil_fee;
     FEE eletrica_fee; 
+    unsigned int bike_count;
 
     // Checking if it's the first time running the program
     char first_run[10];
@@ -21,9 +23,22 @@ int main(void) {
     fclose(config_file);
 
     // Run instalation
-    if (strcmp(first_run, "false") == 0) 
-        run_instalation(&bike_array, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
-    else printf("Leitura de dados completa\n");
+    if (strcmp(first_run, "false") == 0) {
+        install_bikes(&bike_array, &bike_count, INSTALL);
+        install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, INSTALL);
+    
+    // Get data from previous sessions
+    } else {
+        install_bikes(&bike_array, &bike_count, GET_DATA);
+        install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, GET_DATA);
+    }
+
+    printf("%d", bike_count);
+
+    // Update the value in the config value
+    config_file = safe_fopen(CONFIG_TXT, "w");
+    fprintf(config_file, "true");
+    fclose(config_file);
 
     // Main loop
     int option;
@@ -69,7 +84,7 @@ int main(void) {
     printf("\nAté breve!!\n");
 
     // Save Data
-    save_bikes(bike_array);
+    save_bikes(bike_array, bike_count);
     save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
 
     // Cleanup

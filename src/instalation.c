@@ -2,41 +2,45 @@
 #include <string.h>
 #include "../headers/instalation.h"
 #include "../headers/utils.h"
-
+#include "../headers/main.h"
 
 /**
-  @brief Runs the initial installation by loading bikes and fees from files and updating config.txt.
+  @brief Loads bike data from either the installation file or the saved session file.
   @param bike_array Pointer to the BIKE array pointer to be allocated and populated.
+  @param bike_count Pointer where the total number of loaded bikes will be stored.
+  @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved data).
+*/
+void install_bikes(BIKE** bike_array, unsigned int* bike_count, int mode) {
+    const char* path = (mode == INSTALL) ? BICICLETAS_INSTALATION_TXT : BICICLETAS_TXT;
+
+    FILE* file = safe_fopen(path, "r");
+    *bike_array = create_bike_array(file, bike_count);
+    fclose(file);
+}
+
+/**
+  @brief Loads tariff data from either the installation file or the saved session file.
   @param btt_fee Pointer to the FEE struct for BTT bikes.
   @param estrada_fee Pointer to the FEE struct for ESTRADA bikes.
   @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
   @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
+  @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved data).
 */
-void run_instalation(BIKE** bike_array, FEE* btt_fee, FEE* estrada_fee,
-            FEE* infantil_fee, FEE* eletrica_fee) {
+void install_fees(FEE* btt_fee, FEE* estrada_fee, FEE* infantil_fee, FEE* eletrica_fee, int mode) {
+    const char* path = (mode == INSTALL) ? TARIFARIO_INSTALATION_TXT : TARIFARIO_TXT;
 
-    FILE* bike_instalation = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
-    *bike_array = create_bike_array(bike_instalation);
-    fclose(bike_instalation);
-
-    FILE* fees_instalation = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
-    create_fees(fees_instalation, btt_fee, estrada_fee, infantil_fee, eletrica_fee);
-    fclose(fees_instalation);
-
-    // Update the value in the config value
-    FILE* config_file = safe_fopen(CONFIG_TXT, "w");
-    fprintf(config_file, "true");
-    fclose(config_file);
-    printf("Instalacao completa\n");
+    FILE* file = safe_fopen(path, "r");
+    create_fees(file, btt_fee, estrada_fee, infantil_fee, eletrica_fee);
+    fclose(file);
 }
 
 /**
-  @brief Reads bike data from the installation file and creates an array of BIKE structs.
-  @param installation_file Pointer to the installation file opened in read mode.
-  @param out_count Pointer where the total number of successfully read bikes will be stored.
-  @return BIKE* Pointer to the dynamically allocated array, or NULL if any parameter is invalid.
+  @brief Reads bike data from a file and creates a dynamically allocated array of BIKE structs.
+  @param instalation_file Pointer to the bike file opened in read mode.
+  @param bike_count Pointer where the total number of successfully read bikes will be stored.
+  @return BIKE* Pointer to the dynamically allocated array of BIKE structs.
 */
-BIKE* create_bike_array(FILE* installation_file) {
+BIKE* create_bike_array(FILE* instalation_file, unsigned int* bike_count) {
     // Allocate space for the array of BIKE structs
     BIKE* arr = (BIKE*)safe_allocation(MAX_CAPACITY * sizeof(BIKE));
     
@@ -44,7 +48,7 @@ BIKE* create_bike_array(FILE* installation_file) {
     unsigned int current = 1;
     unsigned int count = 0;   // Array index
 
-    while (fgets(line, sizeof(line), installation_file) != NULL) {
+    while (fgets(line, sizeof(line), instalation_file) != NULL) {
         if (current < INITIAL_LINE_BIKE) {
             current++;
             continue;
@@ -62,6 +66,7 @@ BIKE* create_bike_array(FILE* installation_file) {
         current++;
     }
 
+    *bike_count = count;
     return arr;
 }
 

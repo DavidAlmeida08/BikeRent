@@ -23,7 +23,7 @@ void* safe_allocation(size_t size) {
   @param mode File open mode (e.g., "r", "w").
   @return FILE* Pointer to the opened file.
 */
-FILE* safe_fopen(const char* path, char* mode) {
+FILE* safe_fopen(const char* path, const char* mode) {
     FILE* f = fopen(path, mode);
     if (f == NULL) {
         printf("Error opening file: %s\n", path);

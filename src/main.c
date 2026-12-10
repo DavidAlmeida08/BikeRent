@@ -24,12 +24,12 @@ int main(void) {
 
     // Run instalation
     if (strcmp(first_run, "false") == 0) {
-        install_bikes(&bike_array, &bike_count, INSTALL);
+        bike_array = install_bikes(&bike_count, INSTALL); 
         install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, INSTALL);
     
     // Get data from previous sessions
     } else {
-        install_bikes(&bike_array, &bike_count, GET_DATA);
+        bike_array = install_bikes(&bike_count, GET_DATA);
         install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, GET_DATA);
     }
 

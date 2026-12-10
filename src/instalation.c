@@ -10,12 +10,13 @@
   @param bike_count Pointer where the total number of loaded bikes will be stored.
   @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved data).
 */
-void install_bikes(BIKE** bike_array, unsigned int* bike_count, int mode) {
+BIKE* install_bikes(unsigned int* bike_count, int mode) {
     const char* path = (mode == INSTALL) ? BICICLETAS_INSTALATION_TXT : BICICLETAS_TXT;
 
     FILE* file = safe_fopen(path, "r");
-    *bike_array = create_bike_array(file, bike_count);
+    BIKE* bike_array = create_bike_array(file, bike_count);
     fclose(file);
+    return bike_array;
 }
 
 /**

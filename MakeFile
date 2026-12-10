@@ -17,7 +17,7 @@ $(TARGET): $(SRCS) $(HDRS) | $(BIN)
 	$(CC) $(CFLAGS) -o $@ $(SRCS) $(LDLIBS)
 
 $(BIN):
-	mkdir -p $@
+	mkdir $@
 
 clean:
 	$(RM) $(TARGET)

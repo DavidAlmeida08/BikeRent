@@ -5,8 +5,12 @@
 #include "../headers/utils.h"
 #include "../headers/instalation.h"
 #include "../headers/save.h"
+#include "../headers/statistics.h"
 
-
+/**
+  @brief Program entry point: loads bike and tariff data, runs the main menu loop, and saves data on exit.
+  @return int Exit status code (0 on normal termination).
+*/
 int main(void) {
     BIKE* bike_array = NULL;
     FEE btt_fee;
@@ -32,9 +36,7 @@ int main(void) {
         bike_array = install_bikes(&bike_count, GET_DATA);
         install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, GET_DATA);
     }
-
-    printf("%d", bike_count);
-
+    
     // Update the value in the config value
     config_file = safe_fopen(CONFIG_TXT, "w");
     fprintf(config_file, "true");
@@ -43,6 +45,7 @@ int main(void) {
     // Main loop
     int option;
     do {
+        print_bikes(bike_array, bike_count);
         print_menu();
         scanf("%d", &option);
 

@@ -61,14 +61,3 @@ void print_menu(void) {
         "Opção: "
     );
 }
-
-/**
-  @brief Prints the bike status summary headers to standard output.
-*/
-void print_bikes(void) {
-    printf(
-        "Bicicletas Disponíveis: \n"
-        "Bicicletas Alugadas: \n"
-        "Bicicletas em Manutenção: \n"
-    );
-}

@@ -42,7 +42,7 @@ void print_menu(void) {
         "------ALUGUER------\n"
         "[1]- Realizar aluguer de bicicleta\n"
         "[2]- Alterar aluguer já feito\n"
-        "[3]- Anular reserva\n"
+        "[3]- Concluir reserva\n"
         "----LISTAGENS----\n"
         "[4]- Consultar reservas\n"
         "[5]- Consultar frota total\n"
@@ -61,3 +61,23 @@ void print_menu(void) {
         "Opção: "
     );
 }
+
+RENTAL make_rental(BIKE* bike, unsigned int fleet_size) {
+    // ask for the type of bike that the client wants
+    int choice = 0;
+    RENTAL r = {0};
+
+    do {
+        printf("Que tipo de bicicleta pretende alugar?\n"
+            "[1]-INFANTIL\n[2]-BTT\n[3]-ESTRADA\n[4]-ELETRICA\nOpção: ");
+        scanf("%d", &choice);
+
+        if (choice < 1 || choice > 4)
+            printf("ERRO-- Valor desconhecido!!\n TENTE OUTRA VEZ:\n");  
+    } while (choice < 1 || choice > 4);
+    
+    for (unsigned int i = 0; i < bike_count; i++) {
+        fprintf(bike_file, "%d %s %c\n", bike_array[i].id, bike_array[i].type, bike_array[i].state);
+    return r;
+    }
+} 

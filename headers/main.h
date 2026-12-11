@@ -1,5 +1,5 @@
-#ifndef BIKERENT_H
-#define BIKERENT_H
+#ifndef MAIN_H
+#define MAIN_H
 
 #define CONFIG_TXT "./config.txt"
 #define BICICLETAS_TXT "./data/bicicletas.txt"
@@ -17,12 +17,24 @@ typedef struct{
     int id;
     char type[MAX_TYPE_LEN];
     char state;
-} BIKE;
+}BIKE;
 
 typedef struct {
     float hourly_price;
     float dayly_price;
-} FEE;
+}FEE;
 
+typedef struct {
+    int day;
+    int mounth;
+    int year;
+}DATE;
 
-#endif // BIKERENT_H
+typedef struct {
+    int id;
+    BIKE* bike;
+    DATE* date;
+    int start_time;
+}RENTAL;
+
+#endif // MAIN_H

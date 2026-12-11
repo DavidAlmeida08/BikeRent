@@ -11,6 +11,10 @@
 #define LONG_TERM_DISCOUNT 5   //5+(92%4)*5
 #define MAX_TYPE_LEN 10
 
+#define BASE_DAY 23
+#define BASE_MONTH 12
+#define BASE_YEAR 2026
+
 #define INSTALL 0
 #define GET_DATA 1
 

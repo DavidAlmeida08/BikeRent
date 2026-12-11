@@ -7,10 +7,7 @@
 #include "../headers/save.h"
 #include "../headers/statistics.h"
 
-/**
-  @brief Program entry point: loads bike and tariff data, runs the main menu loop, and saves data on exit.
-  @return int Exit status code (0 on normal termination).
-*/
+
 int main(void) {
     BIKE* bike_array = NULL;
     FEE btt_fee;

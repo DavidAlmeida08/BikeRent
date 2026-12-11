@@ -76,7 +76,8 @@ int main(void) {
                 break;
             case 14:
                 break;
-            default:
+            default: 
+                // number not on the list of options
                 printf("Introduza uma opção válida.\n");
                 break;
         }  

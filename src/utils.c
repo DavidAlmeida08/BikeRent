@@ -64,6 +64,14 @@ void print_menu(void) {
 
 RENTAL make_rental(BIKE* bike, unsigned int fleet_size) {
     // ask for the type of bike that the client wants
+
+    // Want to create the function that creates the rental, 
+    //but it did not succeed, something is missing. 
+    //The logical path in here is:
+    //While the cient chooses the bike, we store that information in the struct,
+    //In the file of instalation, search for the first that appears with the type choosen 
+    //  and associate it with this rental, marking it as occupied
+    //So that afterwards we can print the receipt and mark the byke available again
     int choice = 0;
     RENTAL r = {0};
 

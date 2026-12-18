@@ -164,54 +164,19 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
         return;
     }
 
-    int start_day = 0;
-    int start_month = 0;
-    int start_year = 0;
-    int valid_date = 0;
-
-    // Get and validate start date (DD/MM/AAAA)
-    do {
-        printf("Introduza a data de inicio (DD/MM/AAAA): ");
-        scanf("%d/%d/%d", &start_day, &start_month, &start_year);
-
-        valid_date = is_valid_date(start_day, start_month, start_year);
-        if (!valid_date) {
-            printf("Data invalida. Tente novamente.\n");
-        }
-    } while (!valid_date);
-
-    int start_hour = -1;
-    int start_minute = -1;
-    int valid_time = 0;
-
-    // Get and validate start time (HH:MM)
-    do {
-        printf("Introduza a hora de inicio (HH:MM): ");
-        scanf("%d:%d", &start_hour, &start_minute);
-
-        valid_time = (start_hour >= MIN_HOUR && start_hour <= MAX_HOUR &&
-                      start_minute >= MIN_MINUTE && start_minute <= MAX_MINUTE);
-        if (!valid_time) {
-            printf("Hora invalida. Tente novamente (00:00 a 23:59).\n");
-        }
-    } while (!valid_time);
-
     // Mark the selected bike as rented ('A')
     chosen_bike->state = 'A';
 
     // Append the new rental in rentals_array
     unsigned int i = *rental_count;
-    rentals_array[i].id = (i > 0) ? (rentals_array[i - 1].id + 1) : 1;
+    rentals_array[i].id = rentals_array[i - 1].id + 1;
     rentals_array[i].bike = chosen_bike;
 
-    // Set user-provided start date
-    rentals_array[i].date.day = start_day;
-    rentals_array[i].date.mounth = start_month;
-    rentals_array[i].date.year = start_year;
+    // Read and assign validated start date and start time
+    rentals_array[i].date = read_date();
+    rentals_array[i].start_time = read_time();
 
-    // Set user-provided start time and mark
-    rentals_array[i].start_time.hour = start_hour;
-    rentals_array[i].start_time.minute = start_minute;
+    // Mark end time as open (99:99) and rental as active
     rentals_array[i].end_time.hour = OPEN_RENTAL_TIME;
     rentals_array[i].end_time.minute = OPEN_RENTAL_TIME;
     rentals_array[i].open = 1;

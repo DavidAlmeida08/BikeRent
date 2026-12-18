@@ -18,6 +18,10 @@
 #define BASE_HOUR 10
 #define BASE_MINUTE 0
 #define OPEN_RENTAL_TIME 99  // Number when rental is still open
+#define MIN_HOUR 0
+#define MAX_HOUR 23
+#define MIN_MINUTE 0
+#define MAX_MINUTE 59
 
 
 #define INSTALL 0

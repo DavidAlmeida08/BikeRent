@@ -95,3 +95,50 @@ int is_valid_date(int day, int month, int year) {
 
     return 1;
 }
+
+/**
+  @brief Prompts the user for a date (DD/MM/AAAA) until a valid calendar date is entered.
+  @return DATE Struct containing the validated day, month, and year.
+*/
+DATE read_date(void) {
+    DATE date = {0};
+    int valid_date = 0;
+
+    // Repeat until the user enters a valid calendar date
+    do {
+        printf("Introduza a data (DD/MM/AAAA): ");
+        scanf("%d/%d/%d", &date.day, &date.mounth, &date.year);
+
+        valid_date = is_valid_date(date.day, date.mounth, date.year);
+        if (!valid_date) {
+            printf("Data invalida. Tente novamente.\n");
+        }
+        
+    } while (!valid_date);
+
+    return date;
+}
+
+/**
+  @brief Prompts the user for a time (HH:MM) until a valid time (00:00 to 23:59) is entered.
+  @return TIME Struct containing the validated hour and minute.
+*/
+TIME read_time(void) {
+    TIME time = {-1, -1};
+    int valid_time = 0;
+
+    // Repeat until the user enters a valid hour (0-23) and minute (0-59)
+    do {
+        printf("Introduza a hora (HH:MM): ");
+        scanf("%d:%d", &time.hour, &time.minute);
+
+        valid_time = (time.hour >= MIN_HOUR && time.hour <= MAX_HOUR &&
+                      time.minute >= MIN_MINUTE && time.minute <= MAX_MINUTE);
+        if (!valid_time) {
+            printf("Hora invalida. Tente novamente (00:00 a 23:59).\n");
+        }
+
+    } while (!valid_time);
+
+    return time;
+}

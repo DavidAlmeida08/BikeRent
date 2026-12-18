@@ -45,7 +45,7 @@ BIKE* create_bike_array(FILE* instalation_file, unsigned int* bike_count) {
     // Allocate space for the array of BIKE structs
     BIKE* arr = (BIKE*)safe_allocation(MAX_CAPACITY * sizeof(BIKE));
     
-    char line[256];
+    char line[256] = {0};
     unsigned int current = 1;
     unsigned int count = 0;   // Array index
 
@@ -82,8 +82,8 @@ BIKE* create_bike_array(FILE* instalation_file, unsigned int* bike_count) {
 void create_fees(FILE* instalation_file, FEE* btt_fee, FEE* estrada_fee,
             FEE* infantil_fee, FEE* eletrica_fee) {
 
-    char line[256];
-    char type[MAX_TYPE_LEN];
+    char line[256] = {0};
+    char type[MAX_TYPE_LEN] = {0};
     float hourly = 0.0f;
     float daily = 0.0f;
 

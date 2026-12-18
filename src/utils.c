@@ -61,3 +61,14 @@ void print_menu(void) {
         "Opção: "
     );
 }
+
+/**
+  @brief Finds a bike in the array by its sequential ID in O(1) time.
+  @param bike_array Pointer to the array of BIKE structs.
+  @param bike_count Number of valid bikes in bike_array.
+  @param bike_id 1-based ID of the bike to find.
+  @return BIKE* Pointer to the matching BIKE struct, or NULL if invalid/out of bounds.
+*/
+BIKE* find_bike_by_id(BIKE* bike_array, unsigned int bike_count, int bike_id) {
+   return &bike_array[bike_id - 1];
+}

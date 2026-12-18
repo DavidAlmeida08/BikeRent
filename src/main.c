@@ -10,17 +10,17 @@
 
 
 int main(void) {
-    BIKE* bike_array;
-    RENTAL* rental_array;
-    FEE btt_fee;
-    FEE estrada_fee;
-    FEE infantil_fee;
-    FEE eletrica_fee; 
-    unsigned int bike_count;
-    unsigned int rentals_count;
+    BIKE* bike_array = NULL;
+    RENTAL* rental_array = NULL;
+    FEE btt_fee = {0};
+    FEE estrada_fee = {0};
+    FEE infantil_fee = {0};
+    FEE eletrica_fee = {0};
+    unsigned int bike_count = 0;
+    unsigned int rentals_count = 0;
 
     // Checking if it's the first time running the program
-    char first_run[10];
+    char first_run[10] = {0};
     
     FILE* config_file = safe_fopen(CONFIG_TXT, "r");
     fscanf(config_file, "%9s", first_run);
@@ -36,6 +36,7 @@ int main(void) {
     } else {
         bike_array = install_bikes(&bike_count, GET_DATA);
         install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, GET_DATA);
+        rental_array = get_rentals_from_data(bike_array, bike_count, &rentals_count);
     }
 
     // Update the value in the config value
@@ -44,7 +45,7 @@ int main(void) {
     fclose(config_file);
 
     // Main loop
-    int option;
+    int option = -1;
     do {
         print_bikes(bike_array, bike_count);
         print_menu();

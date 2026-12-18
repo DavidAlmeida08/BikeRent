@@ -61,31 +61,3 @@ void print_menu(void) {
         "Opção: "
     );
 }
-
-RENTAL make_rental(BIKE* bike, unsigned int fleet_size) {
-    // ask for the type of bike that the client wants
-
-    // Want to create the function that creates the rental, 
-    //but it did not succeed, something is missing. 
-    //The logical path in here is:
-    //While the cient chooses the bike, we store that information in the struct,
-    //In the file of instalation, search for the first that appears with the type choosen 
-    //  and associate it with this rental, marking it as occupied
-    //So that afterwards we can print the receipt and mark the byke available again
-    int choice = 0;
-    RENTAL r = {0};
-
-    do {
-        printf("Que tipo de bicicleta pretende alugar?\n"
-            "[1]-INFANTIL\n[2]-BTT\n[3]-ESTRADA\n[4]-ELETRICA\nOpção: ");
-        scanf("%d", &choice);
-
-        if (choice < 1 || choice > 4)
-            printf("ERRO-- Valor desconhecido!!\n TENTE OUTRA VEZ:\n");  
-    } while (choice < 1 || choice > 4);
-    
-    for (unsigned int i = 0; i < bike_count; i++) {
-        fprintf(bike_file, "%d %s %c\n", bike_array[i].id, bike_array[i].type, bike_array[i].state);
-    return r;
-    }
-} 

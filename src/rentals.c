@@ -10,7 +10,7 @@
   @param rental_count Pointer where the total number of created rentals will be stored.
   @return RENTAL* Pointer to the dynamically allocated array of RENTAL structs, or NULL on invalid input.
 */
-RENTAL* get_rentals(BIKE* bike_array, unsigned int bike_count, unsigned int* rental_count) {
+RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, unsigned int* rental_count) {
     RENTAL* arr = (RENTAL*)safe_allocation(MAX_RENTAL_CAPACITY * sizeof(RENTAL));
     unsigned int count = 0;
 
@@ -31,8 +31,14 @@ RENTAL* get_rentals(BIKE* bike_array, unsigned int bike_count, unsigned int* ren
             arr[count].date.mounth = BASE_MONTH;
             arr[count].date.year = BASE_YEAR;
 
-            arr[count].start_time = 0;  
-            arr[count].open = 1;        // rental currently active/open
+            // Initialize start time with base time constants
+            arr[count].start_time.hour = BASE_HOUR;
+            arr[count].start_time.minute = BASE_MINUTE;
+
+            // Set end time to 99:99 to mark the rental as still ongoing
+            arr[count].end_time.hour = OPEN_RENTAL_TIME;
+            arr[count].end_time.minute = OPEN_RENTAL_TIME;
+            arr[count].open = 1;   // rental currently active/open
             count++;
         }
     }
@@ -40,4 +46,3 @@ RENTAL* get_rentals(BIKE* bike_array, unsigned int bike_count, unsigned int* ren
     *rental_count = count;
     return arr;
 }
-

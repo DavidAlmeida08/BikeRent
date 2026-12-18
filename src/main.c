@@ -30,6 +30,7 @@ int main(void) {
     if (strcmp(first_run, "false") == 0) {
         bike_array = install_bikes(&bike_count, INSTALL); 
         install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, INSTALL);
+        rental_array = get_rentals_from_instalation(bike_array, bike_count, &rentals_count);
 
     // Get data from previous sessions
     } else {
@@ -37,9 +38,6 @@ int main(void) {
         install_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee, GET_DATA);
     }
 
-    // Populate rentals array
-    rental_array = get_rentals(bike_array, bike_count, &rentals_count);
-    
     // Update the value in the config value
     config_file = safe_fopen(CONFIG_TXT, "w");
     fprintf(config_file, "true");
@@ -93,6 +91,7 @@ int main(void) {
     // Save Data
     save_bikes(bike_array, bike_count);
     save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+    save_rentals(rental_array, rentals_count);
 
     // Cleanup
     free(bike_array);

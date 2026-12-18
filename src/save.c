@@ -38,7 +38,6 @@ void save_fees(FEE* btt_fee, FEE* estrada_fee, FEE* infantil_fee, FEE* eletrica_
     fclose(fees_file);
 }
 
-
 /**
   @brief Saves the rental array to the persistent rentals data file.
   @param rental_array Pointer to the array of RENTAL structs.

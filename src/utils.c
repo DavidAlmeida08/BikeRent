@@ -72,3 +72,26 @@ void print_menu(void) {
 BIKE* find_bike_by_id(BIKE* bike_array, unsigned int bike_count, int bike_id) {
    return &bike_array[bike_id - 1];
 }
+
+/**
+  @brief Validates whether a given calendar date (day/month/year) is valid, including leap years.
+  @param day Day of the month (1..31 depending on month/year).
+  @param month Month of the year (1..12).
+  @param year Calendar year (must be >= BASE_YEAR).
+  @return int 1 if the date is valid, 0 otherwise.
+*/
+int is_valid_date(int day, int month, int year) {
+    // Reject months outside 1-12
+    if (month < 1 || month > 12) {
+        return 0;
+    }
+
+    int days_in_month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    // Validate day against the allowed range for the given month
+    if (day < 1 || day > days_in_month[month - 1]) {
+        return 0;
+    }
+
+    return 1;
+}

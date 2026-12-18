@@ -45,18 +45,20 @@ int main(void) {
     fclose(config_file);
 
     // Main loop
-    int option = -1;
+    int option = -1;  // Deafault option value
     do {
         print_bikes(bike_array, bike_count);
         print_menu();
         scanf("%d", &option);
 
         switch (option) {
+            // Exit program
             case 0:
-                // Exit program
                 break;
+                
+            // Create rental
             case 1:
-                break;
+                create_rental(bike_array, bike_count, rental_array, &rentals_count);
             case 2:
                 break;
             case 3:

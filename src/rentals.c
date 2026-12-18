@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "../headers/main.h"
 #include "../headers/utils.h"
 #include "../headers/rentals.h"
@@ -102,4 +103,118 @@ RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigne
     *rental_count = count;
     fclose(rentals_file);
     return arr;
+}
+
+/**
+  @brief Registers a new bike rental by prompting for bike type and start time.
+  @param bike_array Pointer to the array of BIKE structs.
+  @param bike_count Number of valid bikes in bike_array.
+  @param rentals_array Pointer to the array of RENTAL structs.
+  @param rental_count Pointer to the current number of rentals (incremented on success).
+*/
+void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_array, unsigned int* rental_count) {
+    int choice = -1;
+    char* selected_type = NULL;
+    do {
+        printf(
+            "\nEscolha o tipo de bicicleta:\n"
+            "[1] - BTT\n"
+            "[2] - Estrada\n"
+            "[3] - Eletrica\n"
+            "[4] - Infantil\n"
+            "[0] - Cancelar\n"
+            "Opcao: "
+        );
+
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 0:
+                printf("Operacao cancelada.\n");
+                return;
+            case 1:
+                selected_type = "BTT";
+                break;
+            case 2:
+                selected_type = "ESTRADA";
+                break;
+            case 3:
+                selected_type = "ELETRICA";
+                break;
+            case 4:
+                selected_type = "INFANTIL";
+                break;
+            default:
+                printf("Opcao invalida. Tente novamente.\n");
+                break;
+        }
+    } while (selected_type == NULL);
+
+    // Search for the first available ('D') bike matching the chosen type
+    BIKE* chosen_bike = NULL;
+    for (unsigned int i = 0; i < bike_count; i++) {
+        if (bike_array[i].state == 'D' && strcmp(bike_array[i].type, selected_type) == 0) {
+            chosen_bike = &bike_array[i];
+            break;
+        }
+    }
+
+    if (chosen_bike == NULL) {
+        printf("Nao existem bicicletas do tipo %s disponiveis de momento.\n", selected_type);
+        return;
+    }
+
+    int start_day = 0;
+    int start_month = 0;
+    int start_year = 0;
+    int valid_date = 0;
+
+    // Get and validate start date (DD/MM/AAAA)
+    do {
+        printf("Introduza a data de inicio (DD/MM/AAAA): ");
+        scanf("%d/%d/%d", &start_day, &start_month, &start_year);
+
+        valid_date = is_valid_date(start_day, start_month, start_year);
+        if (!valid_date) {
+            printf("Data invalida. Tente novamente.\n");
+        }
+    } while (!valid_date);
+
+    int start_hour = -1;
+    int start_minute = -1;
+    int valid_time = 0;
+
+    // Get and validate start time (HH:MM)
+    do {
+        printf("Introduza a hora de inicio (HH:MM): ");
+        scanf("%d:%d", &start_hour, &start_minute);
+
+        valid_time = (start_hour >= MIN_HOUR && start_hour <= MAX_HOUR &&
+                      start_minute >= MIN_MINUTE && start_minute <= MAX_MINUTE);
+        if (!valid_time) {
+            printf("Hora invalida. Tente novamente (00:00 a 23:59).\n");
+        }
+    } while (!valid_time);
+
+    // Mark the selected bike as rented ('A')
+    chosen_bike->state = 'A';
+
+    // Append the new rental in rentals_array
+    unsigned int i = *rental_count;
+    rentals_array[i].id = (i > 0) ? (rentals_array[i - 1].id + 1) : 1;
+    rentals_array[i].bike = chosen_bike;
+
+    // Set user-provided start date
+    rentals_array[i].date.day = start_day;
+    rentals_array[i].date.mounth = start_month;
+    rentals_array[i].date.year = start_year;
+
+    // Set user-provided start time and mark
+    rentals_array[i].start_time.hour = start_hour;
+    rentals_array[i].start_time.minute = start_minute;
+    rentals_array[i].end_time.hour = OPEN_RENTAL_TIME;
+    rentals_array[i].end_time.minute = OPEN_RENTAL_TIME;
+    rentals_array[i].open = 1;
+
+    (*rental_count)++;
 }

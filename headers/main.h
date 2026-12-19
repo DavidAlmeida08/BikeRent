@@ -1,5 +1,4 @@
-#ifndef MAIN_H
-#define MAIN_H
+#pragma once
 
 #define CONFIG_TXT "./config.txt"
 #define BICICLETAS_TXT "./data/bicicletas.txt"
@@ -60,5 +59,3 @@ typedef struct {
     TIME end_time;
     int open;   // 1 = open, 0 = closed
 } RENTAL;
-
-#endif // MAIN_H

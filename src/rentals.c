@@ -183,3 +183,7 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
 
     (*rental_count)++;
 }
+
+void finish_rental(RENTAL* rentals_array, unsigned int* rental_count, int rental_id) {
+    
+}

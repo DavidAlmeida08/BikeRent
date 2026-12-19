@@ -1,5 +1,4 @@
-#ifndef UTILS_H
-#define UTILS_H
+#pragma once
 
 #include <stdio.h>
 #include "../headers/main.h"
@@ -11,5 +10,3 @@ BIKE* find_bike_by_id(BIKE* bike_array, unsigned int bike_count, int bike_id);
 int is_valid_date(int day, int month, int year);
 DATE read_date(void);
 TIME read_time(void);
-
-#endif // UTILS_H

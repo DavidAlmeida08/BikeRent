@@ -70,7 +70,28 @@ void print_menu(void) {
   @return BIKE* Pointer to the matching BIKE struct, or NULL if invalid/out of bounds.
 */
 BIKE* find_bike_by_id(BIKE* bike_array, unsigned int bike_count, int bike_id) {
-   return &bike_array[bike_id - 1];
+    if ((unsigned int)bike_id <= bike_count && bike_array[bike_id - 1].id == bike_id) {
+        return &bike_array[bike_id - 1];
+    }
+
+    // Return NULL if not found
+    return NULL;
+}
+
+/**
+  @brief Finds a rental in the array by its ID.
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+  @param rental_id ID of the rental to find.
+  @return RENTAL* Pointer to the matching RENTAL struct, or NULL if not found.
+*/
+RENTAL* find_rental_by_id(RENTAL* rental_array, unsigned int rental_count, int rental_id) {
+    if ((unsigned int)rental_id <= rental_count && rental_array[rental_id - 1].id == rental_id) {
+        return &rental_array[rental_id - 1];
+    }
+
+    // Return NULL if not found
+    return NULL;
 }
 
 /**
@@ -113,7 +134,7 @@ DATE read_date(void) {
         if (!valid_date) {
             printf("Data invalida. Tente novamente.\n");
         }
-        
+
     } while (!valid_date);
 
     return date;

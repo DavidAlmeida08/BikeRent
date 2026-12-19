@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include "../headers/main.h"
 #include "../headers/utils.h"
@@ -184,6 +183,26 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
     (*rental_count)++;
 }
 
-void finish_rental(RENTAL* rentals_array, unsigned int* rental_count, int rental_id) {
-    
+/**
+  @brief Finishes an active rental by recording its end time, closing it, and setting the bike back to available ('D').
+  @param rentals_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rentals_array.
+  @param rental_id ID of the rental to finish.
+*/
+void finish_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id) {
+    RENTAL* target = find_rental_by_id(rentals_array, rental_count, rental_id);
+
+    if (target == NULL) {
+        printf("Aluguer nao encontrado.\n");
+        return;
+    }
+
+    if (target->open == 0) {
+        printf("Esse aluguer ja foi concluido.\n");
+        return;
+    }
+
+    target->end_time = read_time();
+    target->open = 0;  // 0 = closed
+    target->bike->state = 'D';
 }

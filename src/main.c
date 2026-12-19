@@ -5,7 +5,7 @@
 #include "../headers/utils.h"
 #include "../headers/instalation.h"
 #include "../headers/save.h"
-#include "../headers/statistics.h"
+#include "../headers/info.h"
 #include "../headers/rentals.h"
 
 
@@ -46,6 +46,7 @@ int main(void) {
 
     // Main loop
     int option = -1;  // Deafault option value
+    int rental_id = 0;
     do {
         print_bikes(bike_array, bike_count);
         print_menu();
@@ -55,14 +56,28 @@ int main(void) {
             // Exit program
             case 0:
                 break;
-                
+
             // Create rental
             case 1:
                 create_rental(bike_array, bike_count, rental_array, &rentals_count);
+                break;
+
             case 2:
+                rental_id = 0;
+                printf("Introduza o ID do aluguer: ");
+                scanf("%d", &rental_id);
+                print_rental_info(rental_array, rentals_count, rental_id);
                 break;
-            case 3:
+
+            // Concluir Reserva
+            case 3: {
+                rental_id = 0;
+                printf("Introduza o ID do aluguer: ");
+                scanf("%d", &rental_id);
+                finish_rental(rental_array, rentals_count, rental_id);
                 break;
+            }
+
             case 4:
                 break;
             case 5:

@@ -3,7 +3,7 @@
 #include <string.h>
 #include "../headers/main.h"
 #include "../headers/utils.h"
-#include "../headers/instalation.h"
+#include "../headers/manager.h"
 #include "../headers/save.h"
 #include "../headers/info.h"
 #include "../headers/rentals.h"
@@ -53,53 +53,72 @@ int main(void) {
         scanf("%d", &option);
 
         switch (option) {
-            // Exit program
+            // Save and exit
             case 0:
                 break;
 
-            // Create rental
+            // Register bike pickup (new rental)
             case 1:
                 create_rental(bike_array, bike_count, rental_array, &rentals_count);
                 break;
 
+            // Register bike return (finish rental)
             case 2:
+                rental_id = 0;
+                printf("Introduza o ID do aluguer: ");
+                scanf("%d", &rental_id);
+                finish_rental(rental_array, rentals_count, rental_id);
+                break;
+
+            // View rental details
+            case 3:
                 rental_id = 0;
                 printf("Introduza o ID do aluguer: ");
                 scanf("%d", &rental_id);
                 print_rental_info(rental_array, rentals_count, rental_id);
                 break;
 
-            // Concluir Reserva
-            case 3: {
-                rental_id = 0;
-                printf("Introduza o ID do aluguer: ");
-                scanf("%d", &rental_id);
-                finish_rental(rental_array, rentals_count, rental_id);
-                break;
-            }
-
+            // Cancel rental
             case 4:
                 break;
+
+            // Mark bike for maintenance
             case 5:
                 break;
+
+            // Revert bike maintenance
             case 6:
                 break;
+
+            // List all bikes (paginated)
             case 7:
                 break;
+
+            // List rentals made on a specific day
+            case 8:
+                break;
+
+            // List ongoing rentals
             case 9:
                 break;
+
+            // Total revenue between two dates
             case 10:
                 break;
+
+            // Most rented bike type between two dates
             case 11:
                 break;
+
+            // Average duration of completed rentals
             case 12:
                 break;
+
+            // Save data manually
             case 13:
                 break;
-            case 14:
-                break;
-            default: 
-                // Number not on the list of options
+
+            default:
                 printf("Introduza uma opção válida.\n");
                 break;
         }  

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "../headers/instalation.h"
+#include "../headers/manager.h"
 #include "../headers/utils.h"
 #include "../headers/main.h"
 

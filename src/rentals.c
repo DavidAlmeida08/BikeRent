@@ -248,3 +248,71 @@ void cancel_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_
     target->bike->state = 'D';
     printf("Aluguer cancelado com sucesso.\n");
 }
+
+int count_days(DATE start, DATE end) {
+    int total_days = 0;
+
+    while (start.year != end.year || start.mounth != end.mounth || start.day != end.day){
+
+        //initiates the counter
+        start.day++;
+        total_days++;
+
+        //It passes for the next month if the current ends
+        if (!is_valid_date(start.day, start.mounth, start.year)) {
+            start.day = 1;
+            start.mounth++;
+        }
+
+        //It passes for the next year
+        if (start.mounth > 12){
+            start.day = 1;
+            start.year++;
+        }
+    }
+
+    return total_days;
+}
+
+float pay_amount(FEE fee, RENTAL rental, DATE end_date) {
+    //Need to calculate how many hours and minutes the rental has,
+    //If the duration of the rental is, for example, 4:02 h, it is counted as 5 hours
+
+    int start_min, end_min, total_min, start_date, total_days, hours, days;
+    float amount;
+
+    //Days of the rental of the function before this one (count_days)
+    total_days = count_days(rental.date, end_date);
+
+    //Making the hours int minutes for easy calculus
+    start_min = (rental.start_time.hour * 60) + rental.start_time.minute;
+    end_min = (rental.end_time.hour * 60) + rental.end_time.minute;
+
+    //If the total days equals 0, it doesn't add nothing
+    total_min = (end_min-start_min) + (1400 * total_days);
+
+    if (total_min <= 0){
+        printf("!!!ERRO!!!");
+        return -1;
+    }
+
+    //Round up the hours, example (4:02 h equals to 5 hours)
+    hours = (total_min + 59) / 60;
+
+    //Applying the correct fees
+    if (hours <8){
+        amount = fee.hourly_price * hours;
+
+        //Apply discount for a rental superior to 4 hours and inferior to 7 hours, 5% discount
+        if (hours >= 4){
+            amount = amount * 0,95;
+        }
+    }
+    else{
+        //round up to days after the 8th hour
+        days = (hours + 23) / 24;
+        amount = fee.dayly_price * days;
+    }
+
+    return amount;
+}   

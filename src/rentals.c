@@ -3,6 +3,7 @@
 #include "../headers/main.h"
 #include "../headers/utils.h"
 #include "../headers/rentals.h"
+#include "../headers/info.h"
 
 /**
   @brief Creates and populates the initial array of active rentals from bikes marked as rented ('A').
@@ -37,7 +38,7 @@ RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, 
             // Set end time to 99:99 to mark the rental as still ongoing
             arr[count].end_time.hour = OPEN_RENTAL_TIME;
             arr[count].end_time.minute = OPEN_RENTAL_TIME;
-            arr[count].open = 1;   // rental currently active/open
+            arr[count].open = RENTAL_OPEN;   // rental currently active/open
             count++;
         }
     }
@@ -178,9 +179,14 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
     // Mark end time as open (99:99) and rental as active
     rentals_array[i].end_time.hour = OPEN_RENTAL_TIME;
     rentals_array[i].end_time.minute = OPEN_RENTAL_TIME;
-    rentals_array[i].open = 1;
+    rentals_array[i].open = RENTAL_OPEN;
 
     (*rental_count)++;
+
+    // Show rental info
+    printf("\nAluguer registado com sucesso!\n");
+    printf("Receipt:\n");
+    print_rental_info(rentals_array, *rental_count, rentals_array[i].id);
 }
 
 /**
@@ -197,12 +203,48 @@ void finish_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_
         return;
     }
 
-    if (target->open == 0) {
+    if (target->open == RENTAL_CLOSED) {
         printf("Esse aluguer ja foi concluido.\n");
         return;
     }
 
+    if (target->open == RENTAL_CANCELLED) {
+        printf("Esse aluguer foi cancelado e nao pode ser concluido.\n");
+        return;
+    }
+
     target->end_time = read_time();
-    target->open = 0;  // 0 = closed
+    target->open = RENTAL_CLOSED;
     target->bike->state = 'D';
+
+    printf("Aluguer concluido com sucesso.\n");
+}
+
+/**
+  @brief Cancels an active rental registered by mistake and sets the bike back to available ('D').
+  @param rentals_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rentals_array.
+  @param rental_id ID of the rental to cancel.
+*/
+void cancel_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id) {
+    RENTAL* target = find_rental_by_id(rentals_array, rental_count, rental_id);
+
+    if (target == NULL) {
+        printf("Aluguer nao encontrado.\n");
+        return;
+    }
+
+    if (target->open == RENTAL_CLOSED) {
+        printf("Esse aluguer ja foi concluido e nao pode ser cancelado.\n");
+        return;
+    }
+
+    if (target->open == RENTAL_CANCELLED) {
+        printf("Esse aluguer ja foi cancelado.\n");
+        return;
+    }
+
+    target->open = RENTAL_CANCELLED;
+    target->bike->state = 'D';
+    printf("Aluguer cancelado com sucesso.\n");
 }

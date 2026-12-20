@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "../headers/utils.h"
 #include "../headers/main.h"
+#include "../headers/rentals.h"
 
 /**
   @brief Counts and prints the number of bikes by state (available, rented, maintenance, and T).
@@ -34,7 +35,7 @@ void print_rental_info(RENTAL* rental_array, unsigned int rental_count, int rent
     }
 
     printf(
-        "\nAluguer ID: %d\n"
+        "Aluguer ID: %d\n"
         "Data: %02d/%02d/%04d\n"
         "Tipo de Bicicleta: %s\n"
         "Hora de Inicio: %02d:%02d\n",
@@ -44,7 +45,8 @@ void print_rental_info(RENTAL* rental_array, unsigned int rental_count, int rent
         target->start_time.hour, target->start_time.minute
     );
 
-    // If the rental is still open, print --:-- instead of the end time (99:99)
-    if (target->open == 1) printf("Hora de Fim: Em curso (--:--)\n\n");
+    // Display rental status, end time or cancellation status 
+    if (target->open == RENTAL_OPEN) printf("Hora de Fim: Em curso (--:--)\n\n");
+    else if (target->open == RENTAL_CANCELLED) printf("Hora de fim: Aluguer Cancelado\n\n");
     else printf("Hora de Fim: %02d:%02d\n\n", target->end_time.hour, target->end_time.minute);
 }

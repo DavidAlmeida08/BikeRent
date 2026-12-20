@@ -111,3 +111,35 @@ void create_fees(FILE* instalation_file, FEE* btt_fee, FEE* estrada_fee,
         }
     }
 }
+
+/**
+  @brief Marks an available bike for maintenance after prompting for the maintenance reason.
+  @param bike_array Pointer to the array of BIKE structs.
+  @param bike_count Number of valid bikes in bike_array.
+  @param bike_id ID of the bike to mark for maintenance.
+*/
+void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id) {
+    BIKE* target = find_bike_by_id(bike_array, bike_count, bike_id);
+
+    if (target == NULL) {
+        printf("Bicicleta #%d nao encontrada.\n", bike_id);
+        return;
+    }
+
+    if (target->state == 'M') {
+        printf("A bicicleta #%d ja se encontra em manutencao.\n", bike_id);
+        return;
+    }
+
+    if (target->state == 'A') {
+        printf("A bicicleta #%d esta alugada e nao pode ir para manutencao.\n", bike_id);
+        return;
+    }
+
+    char reason[100] = "";
+    printf("Introduza o motivo da manutencao: ");
+    scanf("%s", reason);
+
+    target->state = 'M';
+    printf("Bicicleta #%d marcada para manutencao com sucesso (%s)\n", bike_id, reason);
+}

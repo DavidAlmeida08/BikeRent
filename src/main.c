@@ -45,8 +45,9 @@ int main(void) {
     fclose(config_file);
 
     // Main loop
-    int option = -1;  // Deafault option value
+    int option = -1;  // Default option value
     int rental_id = 0;
+    int bike_id = 0;
     do {
         print_bikes(bike_array, bike_count);
         print_menu();
@@ -80,10 +81,18 @@ int main(void) {
 
             // Cancel rental
             case 4:
+                rental_id = 0;
+                printf("Introduza o ID do aluguer: ");
+                scanf("%d", &rental_id);
+                cancel_rental(rental_array, rentals_count, rental_id);
                 break;
 
             // Mark bike for maintenance
             case 5:
+                bike_id = 0;
+                printf("Introduza o ID da bicicleta: ");
+                scanf("%d", &bike_id);
+                bike_to_maintenence(bike_array, bike_count, bike_id);
                 break;
 
             // Revert bike maintenance
@@ -116,7 +125,9 @@ int main(void) {
 
             // Save data manually
             case 13:
-                break;
+                save_bikes(bike_array, bike_count);
+                save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+                save_rentals(rental_array, rentals_count);
 
             default:
                 printf("Introduza uma opção válida.\n");

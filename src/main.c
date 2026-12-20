@@ -49,6 +49,7 @@ int main(void) {
     int rental_id = 0;
     int bike_id = 0;
     do {
+        printf("\n----- BIKE RENT MENU -----\n\n");
         print_bikes(bike_array, bike_count);
         print_menu();
         scanf("%d", &option);
@@ -97,10 +98,15 @@ int main(void) {
 
             // Revert bike maintenance
             case 6:
+                bike_id = 0;
+                printf("Introduza o ID da bicicleta: ");
+                scanf("%d", &bike_id);
+                revert_bike_to_maintenence(bike_array, bike_count, bike_id);
                 break;
 
             // List all bikes (paginated)
             case 7:
+                list_bikes(bike_array, bike_count);
                 break;
 
             // List rentals made on a specific day
@@ -109,6 +115,7 @@ int main(void) {
 
             // List ongoing rentals
             case 9:
+                list_ongoing_rentals(rental_array, bike_count);
                 break;
 
             // Total revenue between two dates

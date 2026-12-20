@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "../headers/info.h"
 #include "../headers/utils.h"
 #include "../headers/main.h"
 #include "../headers/rentals.h"
@@ -49,4 +50,65 @@ void print_rental_info(RENTAL* rental_array, unsigned int rental_count, int rent
     if (target->open == RENTAL_OPEN) printf("Hora de Fim: Em curso (--:--)\n\n");
     else if (target->open == RENTAL_CANCELLED) printf("Hora de fim: Aluguer Cancelado\n\n");
     else printf("Hora de Fim: %02d:%02d\n\n", target->end_time.hour, target->end_time.minute);
+}
+
+/**
+  @brief Lists all bikes and their current state with pagination.
+  @param bike_array Pointer to the array of BIKE structs.
+  @param bike_count Number of valid bikes in bike_array.
+*/
+void list_bikes(BIKE* bike_array, unsigned int bike_count) {
+    unsigned int total_pages = (bike_count + BIKES_PER_PAGE - 1) / BIKES_PER_PAGE;
+    unsigned int page = 0;
+    char option = '\0';
+
+    // Loop until the user chooses to exit pagination
+    do {
+        unsigned int start = page * BIKES_PER_PAGE;
+        unsigned int end = start + BIKES_PER_PAGE;
+        
+        // If bikes registred are less than bikes per page
+        if (end > bike_count) {
+            end = bike_count;
+        }
+
+        printf("\n--- Bicicletas (Pagina %u/%u) ---\n", page + 1, total_pages);
+
+        // Print bikes belonging to the current page
+        for (unsigned int i = start; i < end; i++) {
+            const char* state_text = "";
+            if (bike_array[i].state == 'D') state_text = "Disponivel";
+            else if (bike_array[i].state == 'A') state_text = "Alugada";
+            else if (bike_array[i].state == 'M') state_text = "Manutencao";
+
+            printf("ID: %d | %s | %s\n", bike_array[i].id, bike_array[i].type, state_text);
+        }
+
+        printf("\n[n] Proxima | [p] Anterior | [0] Sair: ");
+        scanf(" %c", &option);
+
+        // Navigate to next or previous page within valid bounds
+        if ((option == 'n' || option == 'N') && page + 1 < total_pages) page++;
+        else if ((option == 'p' || option == 'P') && page > 0) page--;
+
+    } while (option != '0');
+}
+
+void list_ongoing_rentals(RENTAL* rental_array, unsigned int bike_count) {
+    int found = 0;
+
+    printf("Alugueres ainda em curso:\n");
+    for (unsigned int i = 0; i < bike_count; i++) {
+        if (rental_array[i].open == RENTAL_OPEN) {
+            printf("Aluguer #%d | Bicicleta #%d (%s)\n",
+                rental_array[i].id,
+                rental_array[i].bike->id,
+                rental_array[i].bike->type
+            );
+        }
+        found ++;
+    }
+
+    if (found == 0) printf("Nao existem alugueres em curso.\n");
+    printf("\n");
 }

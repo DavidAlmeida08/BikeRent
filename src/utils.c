@@ -163,11 +163,3 @@ TIME read_time(void) {
     return time;
 }
 
-void print_receipt (void) {
-    printf("___FATURA___\n "
-        "Hora de início: %d\n"
-        "Data: %d/%d/%d\n"
-        "Aluguer nº: %d\n"
-        "Bicicleta: %d\n" 
-        "-_-_-_-_-_-_-_-", read_time, read_date, find_rental_by_id, find_bike_by_id);
-}

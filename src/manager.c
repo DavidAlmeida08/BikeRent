@@ -122,17 +122,17 @@ void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id)
     BIKE* target = find_bike_by_id(bike_array, bike_count, bike_id);
 
     if (target == NULL) {
-        printf("Bicicleta #%d nao encontrada.\n", bike_id);
+        printf("Bicicleta #%d nao encontrada\n", bike_id);
         return;
     }
 
     if (target->state == 'M') {
-        printf("A bicicleta #%d ja se encontra em manutencao.\n", bike_id);
+        printf("A bicicleta #%d ja se encontra em manutencao\n", bike_id);
         return;
     }
 
     if (target->state == 'A') {
-        printf("A bicicleta #%d esta alugada e nao pode ir para manutencao.\n", bike_id);
+        printf("A bicicleta #%d esta alugada e nao pode ir para manutencao\n", bike_id);
         return;
     }
 
@@ -143,3 +143,32 @@ void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id)
     target->state = 'M';
     printf("Bicicleta #%d marcada para manutencao com sucesso (%s)\n", bike_id, reason);
 }
+
+/**
+  @brief Reverts a bike from maintenance ('M') back to available ('D').
+  @param bike_array Pointer to the array of BIKE structs.
+  @param bike_count Number of valid bikes in bike_array.
+  @param bike_id ID of the bike to return to service.
+*/
+void revert_bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id) {
+    BIKE* target = find_bike_by_id(bike_array, bike_count, bike_id);
+
+    if (target == NULL) {
+        printf("Bicicleta #%d nao encontrada\n", bike_id);
+        return;
+    }
+
+    if (target->state == 'D') {
+        printf("A bicicleta #%d ja se encontra fora de manutencao\n", bike_id);
+        return;
+    }
+
+    if (target->state == 'A') {
+        printf("A bicicleta #%d está alugada\n", bike_id);
+        return;
+    }
+
+    target->state = 'D';
+    printf("Bicicleta #%d disponivel para aluguer de novo\n", bike_id);
+}
+

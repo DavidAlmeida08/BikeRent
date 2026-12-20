@@ -128,6 +128,7 @@ int main(void) {
                 save_bikes(bike_array, bike_count);
                 save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
                 save_rentals(rental_array, rentals_count);
+                printf("Dados salvos com sucesso");
 
             default:
                 printf("Introduza uma opção válida.\n");

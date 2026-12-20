@@ -38,7 +38,6 @@ FILE* safe_fopen(const char* path, const char* mode) {
 */
 void print_menu(void) {
     printf(
-        "\n----- BIKE RENT MENU -----\n\n"
         "------ ALUGUERES ------\n"
         "[1]  - Registar levantamento de bicicleta\n"
         "[2]  - Registar devolução de bicicleta\n"

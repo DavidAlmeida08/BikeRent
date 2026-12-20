@@ -45,9 +45,11 @@ int main(void) {
     fclose(config_file);
 
     // Main loop
-    int option = -1;  // Deafault option value
+    int option = -1;  // Default option value
     int rental_id = 0;
+    int bike_id = 0;
     do {
+        printf("\n----- BIKE RENT MENU -----\n\n");
         print_bikes(bike_array, bike_count);
         print_menu();
         scanf("%d", &option);
@@ -80,18 +82,31 @@ int main(void) {
 
             // Cancel rental
             case 4:
+                rental_id = 0;
+                printf("Introduza o ID do aluguer: ");
+                scanf("%d", &rental_id);
+                cancel_rental(rental_array, rentals_count, rental_id);
                 break;
 
             // Mark bike for maintenance
             case 5:
+                bike_id = 0;
+                printf("Introduza o ID da bicicleta: ");
+                scanf("%d", &bike_id);
+                bike_to_maintenence(bike_array, bike_count, bike_id);
                 break;
 
             // Revert bike maintenance
             case 6:
+                bike_id = 0;
+                printf("Introduza o ID da bicicleta: ");
+                scanf("%d", &bike_id);
+                revert_bike_to_maintenence(bike_array, bike_count, bike_id);
                 break;
 
             // List all bikes (paginated)
             case 7:
+                list_bikes(bike_array, bike_count);
                 break;
 
             // List rentals made on a specific day
@@ -100,6 +115,7 @@ int main(void) {
 
             // List ongoing rentals
             case 9:
+                list_ongoing_rentals(rental_array, bike_count);
                 break;
 
             // Total revenue between two dates
@@ -116,7 +132,10 @@ int main(void) {
 
             // Save data manually
             case 13:
-                break;
+                save_bikes(bike_array, bike_count);
+                save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+                save_rentals(rental_array, rentals_count);
+                printf("Dados salvos com sucesso");
 
             default:
                 printf("Introduza uma opção válida.\n");

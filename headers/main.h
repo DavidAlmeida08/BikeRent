@@ -57,5 +57,5 @@ typedef struct {
     DATE date;
     TIME start_time;
     TIME end_time;
-    int open;   // 1 = open, 0 = closed
+    int open;   // 1 = open, 0 = closed, -1 = cancelled
 } RENTAL;

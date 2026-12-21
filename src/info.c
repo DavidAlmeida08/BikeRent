@@ -127,11 +127,18 @@ void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count) {
 }
 
 void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE* date) {
+    int found = 0;
+
+    printf("Alugueres no dia %02d/%02d/%04d:\n", date->day, date->month, date->year);
     for (unsigned int i = 0; i < rental_count; i++) {
         if (rental_array[i].date.day == date->day &&
             rental_array[i].date.month == date->month &&
             rental_array[i].date.year == date->year) {
             print_rental_info(rental_array, rental_count, rental_array[i].id);
+            found++;
         }
     }
+
+    if (found == 0) 
+    printf("Nao existem alugueres nesse dia.\n");
 }

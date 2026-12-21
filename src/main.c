@@ -117,8 +117,11 @@ int main(void) {
                 break;
 
             // List rentals made on a specific day
-            case 8:
+            case 8: {
+                DATE target_date = read_date();
+                list_rentals_made_day(rental_array, rentals_count, &target_date);
                 break;
+            }
 
             // List ongoing rentals
             case 9:

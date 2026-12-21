@@ -126,6 +126,12 @@ void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count) {
     printf("\n");
 }
 
+/**
+  @brief Lists all rentals started on a specific calendar date.
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+  @param date Pointer to the target DATE struct to filter by.
+*/
 void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE* date) {
     int found = 0;
 
@@ -139,6 +145,5 @@ void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE
         }
     }
 
-    if (found == 0) 
-    printf("Nao existem alugueres nesse dia.\n");
+    if (found == 0) printf("Nao existem alugueres nesse dia.\n");
 }

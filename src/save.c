@@ -45,9 +45,9 @@ void save_fees(FEE* btt_fee, FEE* estrada_fee, FEE* infantil_fee, FEE* eletrica_
 void save_rentals(RENTAL* rental_array, unsigned int rentals_count) {
     FILE* rentals_file = safe_fopen(RENTALS_TXT, "wb");
 
-    fprintf(rentals_file, "<id> <bike_id> <dia> <mes> <ano> <hora_inicio> <hora_fim> <aberto>\n\n");
+    fprintf(rentals_file, "<id> <bike_id> <dia_inicio> <mes_inicio> <ano_inicio> <hora_inicio> <dia_fim> <mes_fim> <ano_fim> <hora_fim> <aberto>\n\n");
     for (unsigned int i = 0; i < rentals_count; i++) {
-        fprintf(rentals_file, "%d %d %d %d %d %02d:%02d %02d:%02d %d\n",
+        fprintf(rentals_file, "%d %d %d %d %d %02d:%02d %d %d %d %02d:%02d %d\n",
             rental_array[i].id,
             rental_array[i].bike->id,
             rental_array[i].date.day,
@@ -55,6 +55,9 @@ void save_rentals(RENTAL* rental_array, unsigned int rentals_count) {
             rental_array[i].date.year,
             rental_array[i].start_time.hour,
             rental_array[i].start_time.minute,
+            rental_array[i].end_date.day,
+            rental_array[i].end_date.month,
+            rental_array[i].end_date.year,
             rental_array[i].end_time.hour,
             rental_array[i].end_time.minute,
             rental_array[i].open

@@ -63,6 +63,7 @@ BIKE* create_bike_array(FILE* instalation_file, unsigned int* bike_count) {
             continue;
         }
 
+        arr[count].fee = NULL;
         count++;
         current++;
     }
@@ -170,5 +171,26 @@ void revert_bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int b
 
     target->state = 'D';
     printf("Bicicleta #%d disponivel para aluguer de novo\n", bike_id);
+}
+
+/**
+  @brief Links each bike in bike_array to the FEE struct matching its type.
+  @param bike_array Pointer to the array of BIKE structs.
+  @param bike_count Number of valid bikes in bike_array.
+  @param btt_fee Pointer to the FEE struct for BTT bikes.
+  @param estrada_fee Pointer to the FEE struct for ESTRADA bikes.
+  @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
+  @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
+*/
+void link_bike_fees(BIKE* bike_array, unsigned int bike_count, FEE* btt_fee, FEE* estrada_fee,
+            FEE* infantil_fee, FEE* eletrica_fee) {
+                
+    for (unsigned int i = 0; i < bike_count; i++) {
+        if (strcmp(bike_array[i].type, "BTT") == 0)  bike_array[i].fee = btt_fee;
+        else if (strcmp(bike_array[i].type, "ESTRADA") == 0) bike_array[i].fee = estrada_fee;
+        else if (strcmp(bike_array[i].type, "INFANTIL") == 0) bike_array[i].fee = infantil_fee;
+        else if (strcmp(bike_array[i].type, "ELETRICA") == 0) bike_array[i].fee = eletrica_fee;
+        else bike_array[i].fee = NULL;
+    }
 }
 

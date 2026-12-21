@@ -32,16 +32,17 @@
 #define INITIAL_LINE_BIKE 3   // initial line for the Bike instalation 
 #define INITIAL_LINE_FEE 2   // initial line for the Fees instalation 
 
-typedef struct{
-    int id;
-    char type[MAX_TYPE_LEN];
-    char state;
-} BIKE;
-
 typedef struct {
     float hourly_price;
     float dayly_price;
 } FEE;
+
+typedef struct{
+    int id;
+    char type[MAX_TYPE_LEN];
+    char state;
+    FEE* fee;
+} BIKE;
 
 typedef struct {
     int day;
@@ -58,6 +59,7 @@ typedef struct {
     int id;
     BIKE* bike;
     DATE date;
+    DATE end_date;
     TIME start_time;
     TIME end_time;
     int open;   // 1 = open, 0 = closed, -1 = cancelled

@@ -39,6 +39,9 @@ int main(void) {
         rental_array = get_rentals_from_data(bike_array, bike_count, &rentals_count);
     }
 
+    // Link each bike to its corresponding tariff struct
+    link_bike_fees(bike_array, bike_count, &btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
+
     // Update the value in the config value
     config_file = safe_fopen(CONFIG_TXT, "w");
     fprintf(config_file, "true");

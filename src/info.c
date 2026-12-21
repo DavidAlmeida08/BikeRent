@@ -46,10 +46,12 @@ void print_rental_info(RENTAL* rental_array, unsigned int rental_count, int rent
         target->start_time.hour, target->start_time.minute
     );
 
-    // Display rental status, end time or cancellation status 
+    // Display rental status, end date/time or cancellation status
     if (target->open == RENTAL_OPEN) printf("Hora de Fim: Em curso (--:--)\n\n");
     else if (target->open == RENTAL_CANCELLED) printf("Hora de fim: Aluguer Cancelado\n\n");
-    else printf("Hora de Fim: %02d:%02d\n\n", target->end_time.hour, target->end_time.minute);
+    else printf("Fim: %02d/%02d/%04d %02d:%02d\n\n",
+        target->end_date.day, target->end_date.month, target->end_date.year,
+        target->end_time.hour, target->end_time.minute);
 }
 
 /**

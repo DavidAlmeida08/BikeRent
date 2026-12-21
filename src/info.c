@@ -125,3 +125,9 @@ void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count) {
     if (found == 0) printf("Nao existem alugueres em curso.\n");
     printf("\n");
 }
+
+void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE* date) {
+    // Iterar sobre o array
+    // Para cada aluguer ver se a data de inicio do aluguer corresponde a data pasada à funcao 
+    // Se sim imprimir informacao do aluguer (usar funcao print rental_info)
+}

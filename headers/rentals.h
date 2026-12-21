@@ -12,6 +12,4 @@ RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigne
 void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_array, unsigned int* rental_count);
 void finish_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id);
 void cancel_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id);
-
-int count_days(DATE start, DATE end);
-float pay_amount(FEE fee, RENTAL rental, DATE end_date);
+float pay_amount(FEE* fee, RENTAL* rental, DATE* end_date);

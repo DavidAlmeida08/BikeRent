@@ -8,20 +8,23 @@
 #define MAX_CAPACITY 50   //30+(92%5)*10 -- NN=(35091+35092+35094)%100 = 92
 #define DAILY_LIMIT 8   //6+(92%3) 
 #define LONG_TERM_DISCOUNT 5   //5+(92%4)*5
-#define MAX_TYPE_LEN 10
-#define MAX_RENTAL_CAPACITY 500
+#define DISCOUNT_MIN_HOURS 4   // Minimum billed hours to apply long-term discount
 
 #define BASE_DAY 23
 #define BASE_MONTH 12
 #define BASE_YEAR 2026
 #define BASE_HOUR 10
 #define BASE_MINUTE 0
+
 #define OPEN_RENTAL_TIME 99  // Number when rental is still open
+
 #define MIN_HOUR 0
 #define MAX_HOUR 23
 #define MIN_MINUTE 0
 #define MAX_MINUTE 59
 
+#define MAX_TYPE_LEN 10
+#define MAX_RENTAL_CAPACITY 500
 
 #define INSTALL 0
 #define GET_DATA 1
@@ -42,7 +45,7 @@ typedef struct {
 
 typedef struct {
     int day;
-    int mounth;
+    int month;
     int year;
 } DATE;
 

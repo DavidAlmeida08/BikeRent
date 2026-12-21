@@ -28,7 +28,7 @@ RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, 
 
             // Initialize the rental date with the base date
             arr[count].date.day = BASE_DAY;
-            arr[count].date.mounth = BASE_MONTH;
+            arr[count].date.month = BASE_MONTH;
             arr[count].date.year = BASE_YEAR;
 
             // Initialize start time with base time constants
@@ -81,7 +81,7 @@ RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigne
                 &arr[count].id,
                 &bike_id,
                 &arr[count].date.day,
-                &arr[count].date.mounth,
+                &arr[count].date.month,
                 &arr[count].date.year,
                 &arr[count].start_time.hour,
                 &arr[count].start_time.minute,
@@ -185,7 +185,7 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
 
     // Show rental info
     printf("\nAluguer registado com sucesso!\n");
-    printf("Receipt:\n");
+    printf("Dados do aluguer:\n");
     print_rental_info(rentals_array, *rental_count, rentals_array[i].id);
 }
 
@@ -194,30 +194,33 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
   @param rentals_array Pointer to the array of RENTAL structs.
   @param rental_count Number of valid rentals in rentals_array.
   @param rental_id ID of the rental to finish.
+  @return int 1 if the rental was successfully closed, 0 otherwise.
 */
 void finish_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id) {
     RENTAL* target = find_rental_by_id(rentals_array, rental_count, rental_id);
 
     if (target == NULL) {
         printf("Aluguer nao encontrado.\n");
-        return;
+        return 0;
     }
 
     if (target->open == RENTAL_CLOSED) {
         printf("Esse aluguer ja foi concluido.\n");
-        return;
+        return 0;
     }
 
     if (target->open == RENTAL_CANCELLED) {
         printf("Esse aluguer foi cancelado e nao pode ser concluido.\n");
-        return;
+        return 0;
     }
 
     target->end_time = read_time();
     target->open = RENTAL_CLOSED;
     target->bike->state = 'D';
 
+
     printf("Aluguer concluido com sucesso.\n");
+    return 1;
 }
 
 /**
@@ -249,70 +252,44 @@ void cancel_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_
     printf("Aluguer cancelado com sucesso.\n");
 }
 
-int count_days(DATE start, DATE end) {
-    int total_days = 0;
+/**
+  @brief Calculates the total amount to pay for a completed rental, including daily rate and long-term discount rules.
+  @param fee Pointer to the FEE struct matching the rented bike's type.
+  @param rental Pointer to the RENTAL struct to evaluate.
+  @param end_date Pointer to the return DATE struct.
+  @return float Total amount to pay, or 0.0f if parameters are invalid or the rental is not closed.
+*/
+float pay_amount(FEE* fee, RENTAL* rental, DATE* end_date) {
+    if (rental->open != RENTAL_CLOSED) return 0.0f;
 
-    while (start.year != end.year || start.mounth != end.mounth || start.day != end.day){
+    int days = count_days(&rental->date, end_date);
+    if (days < 0) return 0.0f;
 
-        //initiates the counter
-        start.day++;
-        total_days++;
+    // Convert start/end times to minutes and compute total rental duration in minutes
+    int start_minutes = rental->start_time.hour * 60 + rental->start_time.minute;
+    int end_minutes = rental->end_time.hour * 60 + rental->end_time.minute;
+    
+    int total_minutes = (days * 24 * 60) + (end_minutes - start_minutes);
+    if (total_minutes <= 0) return 0.0f;
 
-        //It passes for the next month if the current ends
-        if (!is_valid_date(start.day, start.mounth, start.year)) {
-            start.day = 1;
-            start.mounth++;
+    // Round total usage hours up
+    int hours = (total_minutes + 60 - 1) / 60;
+    float amount = 0.0f;
+
+    // Apply hourly rate or daily rate 
+    if (hours < DAILY_LIMIT) {
+        amount = fee->hourly_price * (float)hours;
+
+        // Apply long-term discount
+        if (hours >= DISCOUNT_MIN_HOURS) {
+            amount -= amount * ((float)LONG_TERM_DISCOUNT / 100.0f);
         }
 
-        //It passes for the next year
-        if (start.mounth > 12){
-            start.day = 1;
-            start.year++;
-        }
-    }
-
-    return total_days;
-}
-
-float pay_amount(FEE fee, RENTAL rental, DATE end_date) {
-    //Need to calculate how many hours and minutes the rental has,
-    //If the duration of the rental is, for example, 4:02 h, it is counted as 5 hours
-
-    int start_min, end_min, total_min, start_date, total_days, hours, days;
-    float amount;
-
-    //Days of the rental of the function before this one (count_days)
-    total_days = count_days(rental.date, end_date);
-
-    //Making the hours int minutes for easy calculus
-    start_min = (rental.start_time.hour * 60) + rental.start_time.minute;
-    end_min = (rental.end_time.hour * 60) + rental.end_time.minute;
-
-    //If the total days equals 0, it doesn't add nothing
-    total_min = (end_min-start_min) + (1400 * total_days);
-
-    if (total_min <= 0){
-        printf("!!!ERRO!!!");
-        return -1;
-    }
-
-    //Round up the hours, example (4:02 h equals to 5 hours)
-    hours = (total_min + 59) / 60;
-
-    //Applying the correct fees
-    if (hours <8){
-        amount = fee.hourly_price * hours;
-
-        //Apply discount for a rental superior to 4 hours and inferior to 7 hours, 5% discount
-        if (hours >= 4){
-            amount = amount * 0,95;
-        }
-    }
-    else{
-        //round up to days after the 8th hour
-        days = (hours + 23) / 24;
-        amount = fee.dayly_price * days;
+    } else {
+        // Calculate billed days
+        int billed_days = (hours + 24 - 1) / 24;
+        amount = fee->dayly_price * (float)billed_days;
     }
 
     return amount;
-}   
+}

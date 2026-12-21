@@ -51,7 +51,7 @@ void save_rentals(RENTAL* rental_array, unsigned int rentals_count) {
             rental_array[i].id,
             rental_array[i].bike->id,
             rental_array[i].date.day,
-            rental_array[i].date.mounth,
+            rental_array[i].date.month,
             rental_array[i].date.year,
             rental_array[i].start_time.hour,
             rental_array[i].start_time.minute,

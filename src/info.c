@@ -41,7 +41,7 @@ void print_rental_info(RENTAL* rental_array, unsigned int rental_count, int rent
         "Tipo de Bicicleta: %s\n"
         "Hora de Inicio: %02d:%02d\n",
         target->id,
-        target->date.day, target->date.mounth, target->date.year,
+        target->date.day, target->date.month, target->date.year,
         target->bike->type,
         target->start_time.hour, target->start_time.minute
     );

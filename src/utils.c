@@ -97,12 +97,12 @@ RENTAL* find_rental_by_id(RENTAL* rental_array, unsigned int rental_count, int r
   @brief Validates whether a given calendar date (day/month/year) is valid, including leap years.
   @param day Day of the month (1..31 depending on month/year).
   @param month Month of the year (1..12).
-  @param year Calendar year (must be >= BASE_YEAR).
+  @param year Calendar year.
   @return int 1 if the date is valid, 0 otherwise.
 */
 int is_valid_date(int day, int month, int year) {
     // Reject months outside 1-12
-    if (year < BASE_YEAR || month < 1 || month > 12) {
+    if (month < 1 || month > 12) {
         return 0;
     }
 
@@ -132,9 +132,9 @@ DATE read_date(void) {
     // Repeat until the user enters a valid calendar date
     do {
         printf("Introduza a data (DD/MM/AAAA): ");
-        scanf("%d/%d/%d", &date.day, &date.mounth, &date.year);
+        scanf("%d/%d/%d", &date.day, &date.month, &date.year);
 
-        valid_date = is_valid_date(date.day, date.mounth, date.year);
+        valid_date = is_valid_date(date.day, date.month, date.year);
         if (!valid_date) {
             printf("Data invalida. Tente novamente.\n");
         }
@@ -168,3 +168,45 @@ TIME read_time(void) {
     return time;
 }
 
+/**
+  @brief Counts the number of calendar days between two dates without modifying the input structs.
+  @param start Pointer to the start DATE struct.
+  @param end Pointer to the end DATE struct.
+  @return int Number of days between start and end, or -1 if inputs are invalid or end precedes start.
+*/
+int count_days(DATE* start, DATE* end) {
+    // Validate input pointers
+    if (start == NULL || end == NULL) {
+        return -1;
+    }
+
+    // Prevent an infinite loop if the end date is earlier than the start date
+    if (end->year < start->year ||
+        (end->year == start->year && end->month < start->month) ||
+        (end->year == start->year && end->month == start->month && end->day < start->day)) {
+        return -1;
+    }
+
+    DATE current = *start;
+    int total_days = 0;
+
+    // Advance day by day until reaching the end date
+    while (current.year != end->year || current.month != end->month || current.day != end->day) {
+        current.day++;
+        total_days++;
+
+        // Move to the next month if the day exceeds the current month's length
+        if (!is_valid_date(current.day, current.month, current.year)) {
+            current.day = 1;
+            current.month++;
+        }
+
+        // Move to the next year after December
+        if (current.month > 12) {
+            current.month = 1;
+            current.year++;
+        }
+    }
+
+    return total_days;
+}

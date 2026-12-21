@@ -10,7 +10,7 @@
   @param bike_array Pointer to the array of BIKE structs.
   @param bike_count Number of valid bikes in bike_array.
   @param rental_count Pointer where the total number of created rentals will be stored.
-  @return RENTAL* Pointer to the dynamically allocated array of RENTAL structs, or NULL on invalid input.
+  @return RENTAL* Pointer to the dynamically allocated array of RENTAL structs.
 */
 RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, unsigned int* rental_count) {
     RENTAL* arr = (RENTAL*)safe_allocation(MAX_RENTAL_CAPACITY * sizeof(RENTAL));
@@ -112,7 +112,7 @@ RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigne
 }
 
 /**
-  @brief Registers a new bike rental by prompting for bike type and start time.
+  @brief Registers a new bike rental by prompting for bike type, start date, and start time, then prints the rental details.
   @param bike_array Pointer to the array of BIKE structs.
   @param bike_count Number of valid bikes in bike_array.
   @param rentals_array Pointer to the array of RENTAL structs.

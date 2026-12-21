@@ -9,6 +9,10 @@
 #include "../headers/rentals.h"
 
 
+/**
+  @brief Program entry point: loads fleet/tariff/rental data, runs the main menu loop, and saves data on exit.
+  @return int Exit status code (0 on normal termination).
+*/
 int main(void) {
     BIKE* bike_array = NULL;
     RENTAL* rental_array = NULL;
@@ -118,7 +122,7 @@ int main(void) {
 
             // List ongoing rentals
             case 9:
-                list_ongoing_rentals(rental_array, bike_count);
+                list_ongoing_rentals(rental_array, rentals_count);
                 break;
 
             // Total revenue between two dates
@@ -138,7 +142,8 @@ int main(void) {
                 save_bikes(bike_array, bike_count);
                 save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
                 save_rentals(rental_array, rentals_count);
-                printf("Dados salvos com sucesso");
+                printf("Dados salvos com sucesso.\n");
+                break;
 
             default:
                 printf("Introduza uma opção válida.\n");

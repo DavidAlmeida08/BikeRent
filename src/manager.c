@@ -6,9 +6,9 @@
 
 /**
   @brief Loads bike data from either the installation file or the saved session file.
-  @param bike_array Pointer to the BIKE array pointer to be allocated and populated.
   @param bike_count Pointer where the total number of loaded bikes will be stored.
   @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved data).
+  @return BIKE* Pointer to the dynamically allocated array of BIKE structs.
 */
 BIKE* install_bikes(unsigned int* bike_count, int mode) {
     const char* path = (mode == INSTALL) ? BICICLETAS_INSTALATION_TXT : BICICLETAS_TXT;

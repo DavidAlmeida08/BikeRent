@@ -5,7 +5,7 @@
 #include "../headers/rentals.h"
 
 /**
-  @brief Counts and prints the number of bikes by state (available, rented, maintenance, and T).
+  @brief Counts and prints the number of bikes by state (available, rented, and maintenance).
   @param array Pointer to the array of BIKE structs.
   @param bike_count Number of bikes currently stored in the array.
 */
@@ -27,6 +27,12 @@ void print_bikes(BIKE* array, unsigned int bike_count) {
     );
 }
 
+/**
+  @brief Prints detailed information for a specific rental by its ID.
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+  @param rental_id ID of the rental to display.
+*/
 void print_rental_info(RENTAL* rental_array, unsigned int rental_count, int rental_id) {
     RENTAL* target = find_rental_by_id(rental_array, rental_count, rental_id);
 
@@ -96,19 +102,24 @@ void list_bikes(BIKE* bike_array, unsigned int bike_count) {
     } while (option != '0');
 }
 
-void list_ongoing_rentals(RENTAL* rental_array, unsigned int bike_count) {
+/**
+  @brief Lists all rentals that are currently active (open).
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+*/
+void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count) {
     int found = 0;
 
     printf("Alugueres ainda em curso:\n");
-    for (unsigned int i = 0; i < bike_count; i++) {
+    for (unsigned int i = 0; i < rental_count; i++) {
         if (rental_array[i].open == RENTAL_OPEN) {
             printf("Aluguer #%d | Bicicleta #%d (%s)\n",
                 rental_array[i].id,
                 rental_array[i].bike->id,
                 rental_array[i].bike->type
             );
+            found++;
         }
-        found ++;
     }
 
     if (found == 0) printf("Nao existem alugueres em curso.\n");

@@ -147,3 +147,15 @@ void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE
 
     if (found == 0) printf("Nao existem alugueres nesse dia.\n");
 }
+
+void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count, DATE* start_date, DATE* end_date) {
+
+}
+
+void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count, DATE* start_date, DATE* end_date) {
+
+}
+
+void average_duration(RENTAL* rental_array, unsigned int rental_count) {
+    
+}

@@ -210,3 +210,21 @@ int count_days(DATE* start, DATE* end) {
 
     return total_days;
 }
+
+/**
+  @brief Calculates the total usage duration of a rental in minutes.
+  @param rental Pointer to the RENTAL struct with start and end date/time.
+  @return int Total duration in minutes, or -1 if the rental pointer or date range is invalid.
+*/
+int rental_duration_minutes(RENTAL* rental) {
+    int days = count_days(&rental->date, &rental->end_date);
+    if (days < 0) {
+        return -1;
+    }
+
+    // Convert start and end times to minutes and compute total rental duration
+    int start_minutes = rental->start_time.hour * 60 + rental->start_time.minute;
+    int end_minutes = rental->end_time.hour * 60 + rental->end_time.minute;
+
+    return (days * 24 * 60) + (end_minutes - start_minutes);
+}

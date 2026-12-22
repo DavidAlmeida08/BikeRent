@@ -13,3 +13,4 @@ int is_valid_date(int day, int month, int year);
 DATE read_date(void);
 TIME read_time(void);
 int count_days(DATE* start, DATE* end);
+int rental_duration_minutes(RENTAL* rental);

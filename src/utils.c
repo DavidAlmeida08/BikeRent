@@ -228,3 +228,13 @@ int rental_duration_minutes(RENTAL* rental) {
 
     return (days * 24 * 60) + (end_minutes - start_minutes);
 }
+
+/**
+ @brief Compares the dates inserted by the user
+ */
+int compare_dates(DATE start_date, DATE end_date) {
+    if (start_date.year != end_date.year) return (start_date.year < end_date.year) ? -1 : 1;
+    if (start_date.month != end_date.month) return (start_date.month < end_date.month) ? -1 : 1;
+    if (start_date.day != end_date.day) return (start_date.day < end_date.day) ? -1 : 1;
+    return 0;
+}

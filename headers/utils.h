@@ -14,3 +14,4 @@ DATE read_date(void);
 TIME read_time(void);
 int count_days(DATE* start, DATE* end);
 int rental_duration_minutes(RENTAL* rental);
+int compare_dates(DATE start_date, DATE end_date);

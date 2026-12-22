@@ -128,6 +128,7 @@ int main(void) {
 
             // Total revenue between two dates
             case 10:
+                total_revenue_between_dates(rental_array, rentals_count);
                 break;
 
             // Most rented bike type between two dates

@@ -150,12 +150,34 @@ void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count) {
 }
 
 void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count) {
-    // Ler data de fim e data de inicio e de fim usando usando read_date
+    float total_revenue = 0;
+    int found = 0;
+
+    printf("Data de inicio de aluguer: \n");
+    DATE start_date = read_date();
+
+    printf("Data de fim do aluguer: \n");
+    DATE end_date = read_date();
+
     // Confirmar se a data de fim e maior que a de inicio
-    // Iterar sobre o array e ver quais alugures tem data de fim entre essas datas 
-    // Se nao houver alugueres imprimir mensagem apropriada
-    // Para os alugueres validos calcular o valor a pagar e somar tudo
-    // Imprimir o valor faturado
+    if (compare_dates(start_date, end_date) > 0) {
+        printf("ERRO -- Datas inválidas (data de inicio maior que a data de fim)");
+        return;
+    }
+
+    for (int i = 0; i < rental_count; i++) {
+        if (rental_array[i].open != RENTAL_CLOSED) continue;
+    
+        total_revenue += pay_amount(&rental_array[i]);
+        found++;
+    }
+
+    if (found < 0) {
+        printf("Nao existem alugueres concluidos entre as datas selecionadas\n");
+        return;
+    }
+    
+    printf("Valor total faturado: %.2f", total_revenue);
 }
 
 void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count) {

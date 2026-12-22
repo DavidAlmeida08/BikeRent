@@ -127,10 +127,9 @@ void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count) {
 }
 
 /**
-  @brief Lists all rentals started on a specific calendar date.
+  @brief Prompts for a calendar date and lists all rentals started on that day.
   @param rental_array Pointer to the array of RENTAL structs.
   @param rental_count Number of valid rentals in rental_array.
-  @param date Pointer to the target DATE struct to filter by.
 */
 void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count) {
     DATE date = read_date();
@@ -149,6 +148,11 @@ void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count) {
     if (found == 0) printf("Nao existem alugueres nesse dia.\n");
 }
 
+/**
+  @brief Prompts for a date range and calculates the total revenue from completed rentals within those dates.
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+*/
 void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count) {
     float total_revenue = 0;
     int found = 0;
@@ -159,27 +163,37 @@ void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count
     printf("Data de fim do aluguer: \n");
     DATE end_date = read_date();
 
-    // Confirmar se a data de fim e maior que a de inicio
+    // Ensure the start date is not after the end date
     if (compare_dates(start_date, end_date) > 0) {
-        printf("ERRO -- Datas inválidas (data de inicio maior que a data de fim)");
+        printf("ERRO -- Datas inválidas (data de inicio maior que a data de fim)\n");
         return;
     }
 
-    for (int i = 0; i < rental_count; i++) {
+    // Sum revenue from completed rentals within the chosen date range
+    for (unsigned int i = 0; i < rental_count; i++) {
         if (rental_array[i].open != RENTAL_CLOSED) continue;
-    
+        if (compare_dates(rental_array[i].date, start_date) < 0 ||
+            compare_dates(rental_array[i].date, end_date) > 0) {
+            continue;
+        }
+
         total_revenue += pay_amount(&rental_array[i]);
         found++;
     }
 
-    if (found < 0) {
+    if (found == 0) {
         printf("Nao existem alugueres concluidos entre as datas selecionadas\n");
         return;
     }
-    
-    printf("Valor total faturado: %.2f", total_revenue);
+
+    printf("Valor total faturado: %.2f EUR\n\n", total_revenue);
 }
 
+/**
+  @brief Prompts for a date range and displays the most rented bike type within those dates.
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+*/
 void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count) {
     // Ler data de fim e data de inicio e de fim usando usando read_date
     // Confirmar se a data de fim e maior que a de inicio
@@ -187,6 +201,11 @@ void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_co
     // Se nao houver alugueres imprimir mensagem apropriada
 }
 
+/**
+  @brief Calculates and displays the average duration (in minutes) of completed rentals, overall and per bike type.
+  @param rental_array Pointer to the array of RENTAL structs.
+  @param rental_count Number of valid rentals in rental_array.
+*/
 void average_duration(RENTAL* rental_array, unsigned int rental_count) {
     // Iterar sobre o array e e calcular o tempo de uso usando a funcao rental_duration_minutes
     // Usar uma variavel que soma todos esses valores e usar rental_cont o para fazer a media 

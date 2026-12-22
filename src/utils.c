@@ -230,8 +230,11 @@ int rental_duration_minutes(RENTAL* rental) {
 }
 
 /**
- @brief Compares the dates inserted by the user
- */
+  @brief Compares two calendar dates chronologically.
+  @param start_date First DATE struct to compare.
+  @param end_date Second DATE struct to compare.
+  @return int -1 if start_date < end_date, 0 if equal, 1 if start_date > end_date.
+*/
 int compare_dates(DATE start_date, DATE end_date) {
     if (start_date.year != end_date.year) return (start_date.year < end_date.year) ? -1 : 1;
     if (start_date.month != end_date.month) return (start_date.month < end_date.month) ? -1 : 1;

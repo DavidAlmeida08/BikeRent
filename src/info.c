@@ -257,7 +257,21 @@ void most_rented_type_between_dates(RENTAL* rental_array, unsigned int rental_co
   @param rental_count Number of valid rentals in rental_array.
 */
 void average_duration(RENTAL* rental_array, unsigned int rental_count) {
-    // Iterar sobre o array e e calcular o tempo de uso usando a funcao rental_duration_minutes
-    // Usar uma variavel que soma todos esses valores e usar rental_cont o para fazer a media 
-    // Converter minutos para dias:horas:minutos e apresentar o resultado
+    int total_minutes = 0;
+
+    for (unsigned int i = 0; i < rental_count; i++) {
+        total_minutes += rental_duration_minutes(&rental_array[i]);
+    }
+
+    if (rental_count == 0) {
+        printf("Nao existem alugueres para calcular a duracao media.\n");
+        return;
+    }
+
+    int average_minutes = total_minutes / rental_count;
+    int days = average_minutes / (24 * 60);
+    int hours = (average_minutes % (24 * 60)) / 60;
+    int minutes = average_minutes % 60;
+
+    printf("Duracao media: %d dias, %d horas e %d minutos\n", days, hours, minutes);
 }

@@ -55,3 +55,6 @@ dkms.conf
 bin/
 /.vscode
 .editorconfig
+
+# macOS
+.DS_Store

@@ -132,14 +132,15 @@ void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count) {
   @param rental_count Number of valid rentals in rental_array.
   @param date Pointer to the target DATE struct to filter by.
 */
-void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE* date) {
+void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count) {
+    DATE date = read_date();
     int found = 0;
 
-    printf("Alugueres no dia %02d/%02d/%04d:\n", date->day, date->month, date->year);
+    printf("Alugueres no dia %02d/%02d/%04d:\n", date.day, date.month, date.year);
     for (unsigned int i = 0; i < rental_count; i++) {
-        if (rental_array[i].date.day == date->day &&
-            rental_array[i].date.month == date->month &&
-            rental_array[i].date.year == date->year) {
+        if (rental_array[i].date.day == date.day &&
+            rental_array[i].date.month == date.month &&
+            rental_array[i].date.year == date.year) {
             print_rental_info(rental_array, rental_count, rental_array[i].id);
             found++;
         }
@@ -148,14 +149,24 @@ void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count, DATE
     if (found == 0) printf("Nao existem alugueres nesse dia.\n");
 }
 
-void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count, DATE* start_date, DATE* end_date) {
-
+void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count) {
+    // Ler data de fim e data de inicio e de fim usando usando read_date
+    // Confirmar se a data de fim e maior que a de inicio
+    // Iterar sobre o array e ver quais alugures tem data de fim entre essas datas 
+    // Se nao houver alugueres imprimir mensagem apropriada
+    // Para os alugueres validos calcular o valor a pagar e somar tudo
+    // Imprimir o valor faturado
 }
 
-void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count, DATE* start_date, DATE* end_date) {
-
+void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count) {
+    // Ler data de fim e data de inicio e de fim usando usando read_date
+    // Confirmar se a data de fim e maior que a de inicio
+    // Iterar sobre o array e ver quais alugures tem data de inicio entre essas datas 
+    // Se nao houver alugueres imprimir mensagem apropriada
 }
 
 void average_duration(RENTAL* rental_array, unsigned int rental_count) {
-    
+    // Iterar sobre o array e e calcular o tempo de uso usando a funcao rental_duration_minutes
+    // Usar uma variavel que soma todos esses valores e usar rental_cont o para fazer a media 
+    // Converter minutos para dias:horas:minutos e apresentar o resultado
 }

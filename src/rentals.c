@@ -295,18 +295,9 @@ void cancel_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_
   @return float Total amount to pay, or 0.0f if invalid or the rental is not closed.
 */
 float pay_amount(RENTAL* rental) {
-    if (rental == NULL || rental->bike == NULL || rental->bike->fee == NULL || rental->open != RENTAL_CLOSED) {
-        return 0.0f;
-    }
+    if (rental->open != RENTAL_CLOSED) return 0.0f;
 
-    int days = count_days(&rental->date, &rental->end_date);
-    if (days < 0) return 0.0f;
-
-    // Convert start/end times to minutes and compute total rental duration in minutes
-    int start_minutes = rental->start_time.hour * 60 + rental->start_time.minute;
-    int end_minutes = rental->end_time.hour * 60 + rental->end_time.minute;
-
-    int total_minutes = (days * 24 * 60) + (end_minutes - start_minutes);
+    int total_minutes = rental_duration_minutes(rental);
     if (total_minutes <= 0) return 0.0f;
 
     // Round total usage hours up

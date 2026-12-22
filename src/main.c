@@ -133,6 +133,7 @@ int main(void) {
 
             // Most rented bike type between two dates
             case 11:
+                most_rented_type_between_dates(rental_array, rentals_count);
                 break;
 
             // Average duration of completed rentals

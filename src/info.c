@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "../headers/info.h"
 #include "../headers/utils.h"
 #include "../headers/main.h"
@@ -157,15 +158,14 @@ void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count
     float total_revenue = 0;
     int found = 0;
 
-    printf("Data de inicio de aluguer: \n");
+    printf("Data de inicio: \n");
     DATE start_date = read_date();
 
-    printf("Data de fim do aluguer: \n");
+    printf("Data de fim: \n");
     DATE end_date = read_date();
 
-    // Ensure the start date is not after the end date
     if (compare_dates(start_date, end_date) > 0) {
-        printf("ERRO -- Datas inválidas (data de inicio maior que a data de fim)\n");
+        printf("Datas inválidas (data de inicio maior que a data de fim)\n");
         return;
     }
 
@@ -194,11 +194,61 @@ void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count
   @param rental_array Pointer to the array of RENTAL structs.
   @param rental_count Number of valid rentals in rental_array.
 */
-void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count) {
-    // Ler data de fim e data de inicio e de fim usando usando read_date
-    // Confirmar se a data de fim e maior que a de inicio
-    // Iterar sobre o array e ver quais alugures tem data de inicio entre essas datas 
-    // Se nao houver alugueres imprimir mensagem apropriada
+void most_rented_type_between_dates(RENTAL* rental_array, unsigned int rental_count) {
+    int found = 0;
+    char* types[4] = {"BTT", "ESTRADA", "ELETRICA", "INFANTIL"};
+    int counts[4] = {0};
+
+    printf("Data de inicio: \n");
+    DATE start_date = read_date();
+
+    printf("Data de fim: \n");
+    DATE end_date = read_date();
+
+    // Ensure the start date is not after the end date
+    if (compare_dates(start_date, end_date) > 0) {
+        printf("Datas inválidas (data de inicio maior que a data de fim)\n");
+        return;
+    }
+
+    // Count non-cancelled rentals per bike type in date range
+    for (unsigned int i = 0; i < rental_count; i++) {
+        if (rental_array[i].open == RENTAL_CANCELLED) continue;
+        if (compare_dates(rental_array[i].date, start_date) < 0 ||
+            compare_dates(rental_array[i].date, end_date) > 0) {
+            continue;
+        }
+
+        for (int j = 0; j < 4; j++) {
+            if (strcmp(rental_array[i].bike->type, types[j]) == 0) {
+                counts[j]++;
+                break;
+            }
+        }
+        found++;
+    }
+
+    if (found == 0) {
+        printf("Nao existem alugueres feitos entre as datas selecionadas\n");
+        return;
+    }
+
+    // Find the highest rental count among all bike types
+    int max_count = 0;
+    for (int t = 0; t < 4; t++) {
+        if (counts[t] > max_count) {
+            max_count = counts[t];
+        }
+    }
+
+    // Print the most rented bike type(s)
+    printf("\nTipo de bicicleta mais alugado (%d alugueres):\n", max_count);
+    for (int t = 0; t < 4; t++) {
+        if (counts[t] == max_count) {
+            printf("- %s\n", types[t]);
+        }
+    }
+    printf("\n");
 }
 
 /**

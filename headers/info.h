@@ -10,5 +10,5 @@ void list_bikes(BIKE* bike_array, unsigned int bike_count);
 void list_ongoing_rentals(RENTAL* rental_array, unsigned int rental_count);
 void list_rentals_made_day(RENTAL* rental_array, unsigned int rental_count);
 void total_revenue_between_dates(RENTAL* rental_array, unsigned int rental_count) ;
-void most_rented_bike_between_dates(RENTAL* rental_array, unsigned int rental_count) ;
+void most_rented_type_between_dates(RENTAL* rental_array, unsigned int rental_count);
 void average_duration(RENTAL* rental_array, unsigned int rental_count);

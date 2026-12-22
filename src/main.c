@@ -9,10 +9,6 @@
 #include "../headers/rentals.h"
 
 
-/**
-  @brief Program entry point: loads fleet/tariff/rental data, runs the main menu loop, and saves data on exit.
-  @return int Exit status code (0 on normal termination).
-*/
 int main(void) {
     BIKE* bike_array = NULL;
     RENTAL* rental_array = NULL;
@@ -138,6 +134,7 @@ int main(void) {
 
             // Average duration of completed rentals
             case 12:
+                average_duration(rental_array, rentals_count);
                 break;
 
             // Save data manually

@@ -257,18 +257,20 @@ void most_rented_type_between_dates(RENTAL* rental_array, unsigned int rental_co
   @param rental_count Number of valid rentals in rental_array.
 */
 void average_duration(RENTAL* rental_array, unsigned int rental_count) {
-    int total_minutes = 0;
+    int total_minutes = 0, count = 0;
 
     for (unsigned int i = 0; i < rental_count; i++) {
+        if (rental_array[i].open != RENTAL_CLOSED) continue;
         total_minutes += rental_duration_minutes(&rental_array[i]);
+        count++;
     }
 
-    if (rental_count == 0) {
-        printf("Nao existem alugueres para calcular a duracao media.\n");
+    if (count == 0) {
+        printf("Nao existem alugueres concluidos.\n");
         return;
     }
 
-    int average_minutes = total_minutes / rental_count;
+    int average_minutes = total_minutes / count;
     int days = average_minutes / (24 * 60);
     int hours = (average_minutes % (24 * 60)) / 60;
     int minutes = average_minutes % 60;

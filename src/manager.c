@@ -5,33 +5,62 @@
 #include "../headers/main.h"
 
 /**
-  @brief Loads bike data from either the installation file or the saved session file.
+  @brief Loads bike data from either the text installation file or the saved binary session file.
   @param bike_count Pointer where the total number of loaded bikes will be stored.
-  @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved data).
+  @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved binary data).
   @return BIKE* Pointer to the dynamically allocated array of BIKE structs.
 */
 BIKE* install_bikes(unsigned int* bike_count, int mode) {
-    const char* path = (mode == INSTALL) ? BICICLETAS_INSTALATION_TXT : BICICLETAS_TXT;
+    // Load from initial text file on first run, or from binary file on subsequent runs
+    if (mode == INSTALL) {
+        FILE* file = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
+        BIKE* bike_array = create_bike_array(file, bike_count);
+        fclose(file);
+        return bike_array;
+    }
 
-    FILE* file = safe_fopen(path, "r");
-    BIKE* bike_array = create_bike_array(file, bike_count);
+    FILE* file = safe_fopen(BICICLETAS_BIN, "rb");
+    BIKE* bike_array = (BIKE*)safe_allocation(MAX_CAPACITY * sizeof(BIKE));
+
+    unsigned int count = 0;
+    fread(&count, sizeof(unsigned int), 1, file);
+    if (count > MAX_CAPACITY) {
+        count = MAX_CAPACITY;
+    }
+
+    fread(bike_array, sizeof(BIKE), count, file);
+    // Clear stale fee pointers read from disk (rebuilt afterwards by link_bike_fees)
+    for (unsigned int i = 0; i < count; i++) {
+        bike_array[i].fee = NULL;
+    }
+
+    *bike_count = count;
     fclose(file);
     return bike_array;
 }
 
 /**
-  @brief Loads tariff data from either the installation file or the saved session file.
+  @brief Loads tariff data from either the text installation file or the saved binary session file.
   @param btt_fee Pointer to the FEE struct for BTT bikes.
   @param estrada_fee Pointer to the FEE struct for ESTRADA bikes.
   @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
   @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
-  @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved data).
+  @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved binary data).
 */
 void install_fees(FEE* btt_fee, FEE* estrada_fee, FEE* infantil_fee, FEE* eletrica_fee, int mode) {
-    const char* path = (mode == INSTALL) ? TARIFARIO_INSTALATION_TXT : TARIFARIO_TXT;
+    // Load from initial text file on first run, or from binary file on subsequent runs
+    if (mode == INSTALL) {
+        FILE* file = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
+        create_fees(file, btt_fee, estrada_fee, infantil_fee, eletrica_fee);
+        fclose(file);
+        return;
+    }
 
-    FILE* file = safe_fopen(path, "r");
-    create_fees(file, btt_fee, estrada_fee, infantil_fee, eletrica_fee);
+    FILE* file = safe_fopen(TARIFARIO_BIN, "rb");
+    fread(btt_fee, sizeof(FEE), 1, file);
+    fread(estrada_fee, sizeof(FEE), 1, file);
+    fread(infantil_fee, sizeof(FEE), 1, file);
+    fread(eletrica_fee, sizeof(FEE), 1, file);
     fclose(file);
 }
 

@@ -51,7 +51,7 @@ RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, 
 }
 
 /**
-  @brief Reads rental data from the saved rentals file and rebuilds the array of RENTAL structs.
+  @brief Reads rental data from the saved binary rentals file and rebuilds the array of RENTAL structs.
   @param bike_array Pointer to the array of BIKE structs used to link each rental to its bike.
   @param bike_count Number of valid bikes in bike_array.
   @param rental_count Pointer where the total number of loaded rentals will be stored.
@@ -59,51 +59,20 @@ RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, 
 */
 RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigned int* rental_count) {
     RENTAL* arr = (RENTAL*)safe_allocation(MAX_RENTAL_CAPACITY * sizeof(RENTAL));
-    FILE* rentals_file = safe_fopen(RENTALS_TXT, "r");
+    FILE* rentals_file = safe_fopen(RENTALS_BIN, "rb");
 
-    char line[256] = {0};
-    unsigned int current = 1;
-    unsigned int count = 0;   // Array index
+    unsigned int count = 0;
+    fread(&count, sizeof(unsigned int), 1, rentals_file);
+    if (count > MAX_RENTAL_CAPACITY) {
+        count = MAX_RENTAL_CAPACITY;
+    }
 
-    // Read each line of the saved rentals file
-    while (fgets(line, sizeof(line), rentals_file) != NULL) {
-        if (current < INITIAL_LINE_RENTALS) {
-            current++;
-            continue;
-        }
-
-        if (count >= MAX_RENTAL_CAPACITY) {
-            break;
-        }
-
-        // Variable to store de id of a bike read from he file (not used for any oprations)
+    // Read each rental struct and its saved bike_id, then rebuild the bike pointer
+    for (unsigned int i = 0; i < count; i++) {
         int bike_id = 0;
-
-        // Scan elements of the line into the struct
-        if (sscanf(line, "%d %d %d %d %d %d:%d %d %d %d %d:%d %d",
-                &arr[count].id,
-                &bike_id,
-                &arr[count].date.day,
-                &arr[count].date.month,
-                &arr[count].date.year,
-                &arr[count].start_time.hour,
-                &arr[count].start_time.minute,
-                &arr[count].end_date.day,
-                &arr[count].end_date.month,
-                &arr[count].end_date.year,
-                &arr[count].end_time.hour,
-                &arr[count].end_time.minute,
-                &arr[count].open) != 13) {
-            
-            current++;
-            continue;
-        }
-
-        // Link the rental to the corresponding BIKE struct in bike_array
-        arr[count].bike = find_bike_by_id(bike_array, bike_count, bike_id);
-
-        count++;
-        current++;
+        fread(&arr[i], sizeof(RENTAL), 1, rentals_file);
+        fread(&bike_id, sizeof(int), 1, rentals_file);
+        arr[i].bike = find_bike_by_id(bike_array, bike_count, bike_id);
     }
 
     *rental_count = count;

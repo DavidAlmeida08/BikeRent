@@ -252,28 +252,87 @@ void most_rented_type_between_dates(RENTAL* rental_array, unsigned int rental_co
 }
 
 /**
-  @brief Calculates and displays the average duration (in minutes) of completed rentals, overall and per bike type.
+  @brief Prompts for overall or bike-type filter and displays the average duration (in minutes) of completed rentals.
   @param rental_array Pointer to the array of RENTAL structs.
   @param rental_count Number of valid rentals in rental_array.
 */
 void average_duration(RENTAL* rental_array, unsigned int rental_count) {
-    int total_minutes = 0, count = 0;
+    if (rental_count == 0) {
+        printf("Nao existem alugueres.\n");
+        return;
+    }
 
+    int choice = -1;
+    const char* selected_type = NULL;
+    int valid_choice = 0;
+
+    do {
+        printf(
+            "\nDuracao media dos alugueres terminados:\n"
+            "[1] - Geral\n"
+            "[2] - BTT\n"
+            "[3] - Estrada\n"
+            "[4] - Eletrica\n"
+            "[5] - Infantil\n"
+            "[0] - Cancelar\n"
+            "Opcao: "
+        );
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 0:
+                printf("Operacao cancelada.\n");
+                return;
+            case 1:
+                selected_type = NULL;  // Overall (all bike types)
+                valid_choice = 1;
+                break;
+            case 2:
+                selected_type = "BTT";
+                valid_choice = 1;
+                break;
+            case 3:
+                selected_type = "ESTRADA";
+                valid_choice = 1;
+                break;
+            case 4:
+                selected_type = "ELETRICA";
+                valid_choice = 1;
+                break;
+            case 5:
+                selected_type = "INFANTIL";
+                valid_choice = 1;
+                break;
+            default:
+                printf("Opcao invalida. Tente novamente.\n");
+                break;
+        }
+    } while (!valid_choice);
+
+    int total_minutes = 0;
+    int count = 0;
+
+    // Sum durations of completed rentals matching the selected filter
     for (unsigned int i = 0; i < rental_count; i++) {
         if (rental_array[i].open != RENTAL_CLOSED) continue;
+        if (selected_type != NULL && strcmp(rental_array[i].bike->type, selected_type) != 0) continue;
+
         total_minutes += rental_duration_minutes(&rental_array[i]);
         count++;
     }
 
     if (count == 0) {
-        printf("Nao existem alugueres concluidos.\n");
+        printf("Nao existem alugueres concluidos para a opcao selecionada.\n");
         return;
     }
 
+    float average_float = (float)total_minutes / (float)count;
     int average_minutes = total_minutes / count;
     int days = average_minutes / (24 * 60);
     int hours = (average_minutes % (24 * 60)) / 60;
     int minutes = average_minutes % 60;
 
-    printf("Duracao media: %d dias, %d horas e %d minutos\n", days, hours, minutes);
+    char* label = (selected_type != NULL) ? selected_type : "Geral";
+    printf("Duracao media (%s): %.2f minutos (%d dias, %d horas e %d minutos)\n\n",
+        label, average_float, days, hours, minutes);
 }

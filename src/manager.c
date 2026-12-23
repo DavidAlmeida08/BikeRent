@@ -114,12 +114,12 @@ void create_fees(FILE* instalation_file, FEE* btt_fee, FEE* estrada_fee,
 }
 
 /**
-  @brief Marks an available bike for maintenance after prompting for the maintenance reason.
+  @brief Prompts for a bike ID and maintenance reason, marking an available bike for maintenance.
   @param bike_array Pointer to the array of BIKE structs.
   @param bike_count Number of valid bikes in bike_array.
-  @param bike_id ID of the bike to mark for maintenance.
 */
-void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id) {
+void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count) {
+    int bike_id = read_id();
     BIKE* target = find_bike_by_id(bike_array, bike_count, bike_id);
 
     if (target == NULL) {
@@ -139,19 +139,19 @@ void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id)
 
     char reason[100] = "";
     printf("Introduza o motivo da manutencao: ");
-    scanf("%s", reason);
+    scanf(" %99[^\n]", reason);
 
     target->state = 'M';
     printf("Bicicleta #%d marcada para manutencao com sucesso (%s)\n", bike_id, reason);
 }
 
 /**
-  @brief Reverts a bike from maintenance ('M') back to available ('D').
+  @brief Prompts for a bike ID and reverts a bike from maintenance ('M') back to available ('D').
   @param bike_array Pointer to the array of BIKE structs.
   @param bike_count Number of valid bikes in bike_array.
-  @param bike_id ID of the bike to return to service.
 */
-void revert_bike_to_maintenence(BIKE* bike_array, unsigned int bike_count, int bike_id) {
+void revert_bike_to_maintenence(BIKE* bike_array, unsigned int bike_count) {
+    int bike_id = read_id();
     BIKE* target = find_bike_by_id(bike_array, bike_count, bike_id);
 
     if (target == NULL) {

@@ -49,8 +49,6 @@ int main(void) {
 
     // Main loop
     int option = -1;  // Default option value
-    int rental_id = 0;
-    int bike_id = 0;
     do {
         printf("\n----- BIKE RENT MENU -----\n\n");
         print_bikes(bike_array, bike_count);
@@ -69,42 +67,29 @@ int main(void) {
 
             // Register bike return (finish rental)
             case 2:
-                rental_id = 0;
-                printf("Introduza o ID do aluguer: ");
-                scanf("%d", &rental_id);
-                finish_rental(rental_array, rentals_count, rental_id);
+                finish_rental(rental_array, rentals_count);
                 break;
 
-            // View rental details
-            case 3:
-                rental_id = 0;
-                printf("Introduza o ID do aluguer: ");
-                scanf("%d", &rental_id);
+            // View rental details (brackets for C17 standart)
+            case 3: {
+                int rental_id = read_id();  
                 print_rental_info(rental_array, rentals_count, rental_id);
                 break;
+            }
 
             // Cancel rental
             case 4:
-                rental_id = 0;
-                printf("Introduza o ID do aluguer: ");
-                scanf("%d", &rental_id);
-                cancel_rental(rental_array, rentals_count, rental_id);
+                cancel_rental(rental_array, rentals_count);
                 break;
 
             // Mark bike for maintenance
             case 5:
-                bike_id = 0;
-                printf("Introduza o ID da bicicleta: ");
-                scanf("%d", &bike_id);
-                bike_to_maintenence(bike_array, bike_count, bike_id);
+                bike_to_maintenence(bike_array, bike_count);
                 break;
 
             // Revert bike maintenance
             case 6:
-                bike_id = 0;
-                printf("Introduza o ID da bicicleta: ");
-                scanf("%d", &bike_id);
-                revert_bike_to_maintenence(bike_array, bike_count, bike_id);
+                revert_bike_to_maintenence(bike_array, bike_count);
                 break;
 
             // List all bikes (paginated)

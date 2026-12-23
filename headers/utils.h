@@ -12,6 +12,7 @@ const char* get_bike_type_by_rental_id(RENTAL* rental_array, unsigned int rental
 int is_valid_date(int day, int month, int year);
 DATE read_date(void);
 TIME read_time(void);
+int read_id(void);
 int count_days(DATE* start, DATE* end);
 int rental_duration_minutes(RENTAL* rental);
 int compare_dates(DATE start_date, DATE end_date);

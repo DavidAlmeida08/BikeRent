@@ -39,8 +39,8 @@ typedef struct {
 
 typedef struct{
     int id;
-    char type[MAX_TYPE_LEN];
-    char state;
+    char type[MAX_TYPE_LEN];  // use static string to avoid extra malloc and strcpy
+    char state;  // 'A', 'D' or 'M'
     FEE* fee;
 } BIKE;
 

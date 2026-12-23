@@ -169,6 +169,26 @@ TIME read_time(void) {
 }
 
 /**
+  @brief Prompts the user for a positive integer ID (>= 1) until a valid value is entered.
+  @return int Valid positive ID entered by the user.
+*/
+int read_id(void) {
+    int id = 0;
+
+    // Repeat until the user enters a positive ID (>= 1)
+    do {
+        printf("Introduza o ID: ");
+        scanf("%d", &id);
+
+        if (id < 1) {
+            printf("ID invalido. Deve ser maior ou igual a 1.\n");
+        }
+    } while (id < 1);
+
+    return id;
+}
+
+/**
   @brief Counts the number of calendar days between two dates without modifying the input structs.
   @param start Pointer to the start DATE struct.
   @param end Pointer to the end DATE struct.

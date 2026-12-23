@@ -199,12 +199,12 @@ void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_ar
 }
 
 /**
-  @brief Finishes an active rental by recording its end date/time, closing it, freeing the bike, and printing the final receipt.
+  @brief Prompts for a rental ID and finishes the active rental, recording end date/time, freeing the bike, and printing the final receipt.
   @param rentals_array Pointer to the array of RENTAL structs.
   @param rental_count Number of valid rentals in rentals_array.
-  @param rental_id ID of the rental to finish.
 */
-void finish_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id) {
+void finish_rental(RENTAL* rentals_array, unsigned int rental_count) {
+    int rental_id = read_id();
     RENTAL* target = find_rental_by_id(rentals_array, rental_count, rental_id);
 
     if (target == NULL) {
@@ -261,12 +261,12 @@ void finish_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_
 }
 
 /**
-  @brief Cancels an active rental registered by mistake and sets the bike back to available ('D').
+  @brief Prompts for a rental ID, cancels the active rental registered by mistake, and sets the bike back to available ('D').
   @param rentals_array Pointer to the array of RENTAL structs.
   @param rental_count Number of valid rentals in rentals_array.
-  @param rental_id ID of the rental to cancel.
 */
-void cancel_rental(RENTAL* rentals_array, unsigned int rental_count, int rental_id) {
+void cancel_rental(RENTAL* rentals_array, unsigned int rental_count) {
+    int rental_id = read_id();
     RENTAL* target = find_rental_by_id(rentals_array, rental_count, rental_id);
 
     if (target == NULL) {

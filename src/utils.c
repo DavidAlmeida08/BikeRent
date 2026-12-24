@@ -56,6 +56,7 @@ void print_menu(void) {
         "[12] - Duração média dos alugueres terminados\n"
         "----- SISTEMA -----\n"
         "[13] - Guardar dados\n"
+        "[14] - Exportar listagem\n"
         "[0]  - Guardar e sair\n\n"
         "Opção: "
     );
@@ -210,11 +211,6 @@ void read_path(char* path, size_t path_size) {
   @return int Number of days between start and end, or -1 if inputs are invalid or end precedes start.
 */
 int count_days(DATE* start, DATE* end) {
-    // Validate input pointers
-    if (start == NULL || end == NULL) {
-        return -1;
-    }
-
     // Prevent an infinite loop if the end date is earlier than the start date
     if (end->year < start->year ||
         (end->year == start->year && end->month < start->month) ||

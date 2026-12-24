@@ -7,6 +7,7 @@
 #include "../headers/save.h"
 #include "../headers/info.h"
 #include "../headers/rentals.h"
+#include "../headers/export.h"
 
 
 int main(void) {
@@ -128,6 +129,11 @@ int main(void) {
                 save_fees(&btt_fee, &estrada_fee, &infantil_fee, &eletrica_fee);
                 save_rentals(rental_array, rentals_count);
                 printf("Dados salvos com sucesso.\n");
+                break;
+            
+            // Export data 
+            case 14:
+                export_data(bike_array, bike_count, rental_array, rentals_count);
                 break;
 
             default:

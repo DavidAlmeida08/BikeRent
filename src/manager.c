@@ -47,7 +47,10 @@ BIKE* install_bikes(unsigned int* bike_count, int mode) {
   @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
   @param mode Loading mode (INSTALL for initial setup, GET_DATA for saved binary data).
 */
-void install_fees(FEE* btt_fee, FEE* estrada_fee, FEE* infantil_fee, FEE* eletrica_fee, int mode) {
+void install_fees(
+    FEE* btt_fee, FEE* estrada_fee,
+    FEE* infantil_fee, FEE* eletrica_fee, int mode
+) {
     // Load from initial text file on first run, or from binary file on subsequent runs
     if (mode == INSTALL) {
         FILE* file = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
@@ -109,8 +112,11 @@ BIKE* create_bike_array(FILE* instalation_file, unsigned int* bike_count) {
   @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
   @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
 */
-void create_fees(FILE* instalation_file, FEE* btt_fee, FEE* estrada_fee,
-            FEE* infantil_fee, FEE* eletrica_fee) {
+void create_fees(
+    FILE* instalation_file,
+    FEE* btt_fee, FEE* estrada_fee,
+    FEE* infantil_fee, FEE* eletrica_fee
+) {
 
     char line[256] = {0};
     char type[MAX_TYPE_LEN] = {0};
@@ -211,8 +217,11 @@ void revert_bike_to_maintenence(BIKE* bike_array, unsigned int bike_count) {
   @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
   @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
 */
-void link_bike_fees(BIKE* bike_array, unsigned int bike_count, FEE* btt_fee, FEE* estrada_fee,
-            FEE* infantil_fee, FEE* eletrica_fee) {
+void link_bike_fees(
+    BIKE* bike_array, unsigned int bike_count,
+    FEE* btt_fee, FEE* estrada_fee,
+    FEE* infantil_fee, FEE* eletrica_fee
+) {
                 
     for (unsigned int i = 0; i < bike_count; i++) {
         if (strcmp(bike_array[i].type, "BTT") == 0)  bike_array[i].fee = btt_fee;

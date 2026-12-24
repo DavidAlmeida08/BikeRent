@@ -25,6 +25,8 @@
 
 #define MAX_TYPE_LEN 10
 #define MAX_RENTAL_CAPACITY 500
+#define MAX_NAME_SIZE 31
+#define MAX_PATH_SIZE 46
 
 #define INSTALL 0
 #define GET_DATA 1

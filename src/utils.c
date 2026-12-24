@@ -189,6 +189,21 @@ int read_id(void) {
 }
 
 /**
+  @brief Prompts the user for a filename (max 30 chars) and builds the export path "./exports/<name>.txt".
+  @param path Output buffer where the resulting file path will be stored.
+  @param path_size Size of the output buffer in bytes.
+*/
+void read_path(char* path, size_t path_size) {
+    char name[MAX_NAME_SIZE] = {0};
+
+    printf("Introduza um nome para o ficheiro (max 30 caracteres): ");
+    scanf("%30s", name);  // Only read up to 30 chars
+
+    // Build path inside the exports directory
+    snprintf(path, path_size, "./exports/%s.txt", name);
+}
+
+/**
   @brief Counts the number of calendar days between two dates without modifying the input structs.
   @param start Pointer to the start DATE struct.
   @param end Pointer to the end DATE struct.

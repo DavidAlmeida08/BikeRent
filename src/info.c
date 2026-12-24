@@ -257,13 +257,8 @@ void most_rented_type_between_dates(RENTAL* rental_array, unsigned int rental_co
   @param rental_count Number of valid rentals in rental_array.
 */
 void average_duration(RENTAL* rental_array, unsigned int rental_count) {
-    if (rental_count == 0) {
-        printf("Nao existem alugueres.\n");
-        return;
-    }
-
     int choice = -1;
-    const char* selected_type = NULL;
+    char* selected_type = NULL;
     int valid_choice = 0;
 
     do {

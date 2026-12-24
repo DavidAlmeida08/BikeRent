@@ -23,7 +23,10 @@ void save_bikes(BIKE* bike_array, unsigned int bike_count) {
   @param infantil_fee Pointer to the FEE struct for INFANTIL bikes.
   @param eletrica_fee Pointer to the FEE struct for ELETRICA bikes.
 */
-void save_fees(FEE* btt_fee, FEE* estrada_fee, FEE* infantil_fee, FEE* eletrica_fee) {
+void save_fees(
+    FEE* btt_fee, FEE* estrada_fee,
+    FEE* infantil_fee, FEE* eletrica_fee
+) {
     FILE* fees_file = safe_fopen(TARIFARIO_BIN, "wb");
 
     fwrite(btt_fee, sizeof(FEE), 1, fees_file);

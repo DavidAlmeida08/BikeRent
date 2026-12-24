@@ -12,7 +12,10 @@
   @param rental_count Pointer where the total number of created rentals will be stored.
   @return RENTAL* Pointer to the dynamically allocated array of RENTAL structs.
 */
-RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, unsigned int* rental_count) {
+RENTAL* get_rentals_from_instalation(
+    BIKE* bike_array, unsigned int bike_count,
+    unsigned int* rental_count
+) {
     RENTAL* arr = (RENTAL*)safe_allocation(MAX_RENTAL_CAPACITY * sizeof(RENTAL));
     unsigned int count = 0;
 
@@ -57,7 +60,10 @@ RENTAL* get_rentals_from_instalation(BIKE* bike_array, unsigned int bike_count, 
   @param rental_count Pointer where the total number of loaded rentals will be stored.
   @return RENTAL* Pointer to the dynamically allocated array of RENTAL structs.
 */
-RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigned int* rental_count) {
+RENTAL* get_rentals_from_data(
+    BIKE* bike_array, unsigned int bike_count,
+    unsigned int* rental_count
+) {
     RENTAL* arr = (RENTAL*)safe_allocation(MAX_RENTAL_CAPACITY * sizeof(RENTAL));
     FILE* rentals_file = safe_fopen(RENTALS_BIN, "rb");
 
@@ -87,7 +93,10 @@ RENTAL* get_rentals_from_data(BIKE* bike_array, unsigned int bike_count, unsigne
   @param rentals_array Pointer to the array of RENTAL structs.
   @param rental_count Pointer to the current number of rentals (incremented on success).
 */
-void create_rental(BIKE* bike_array, unsigned int bike_count, RENTAL* rentals_array, unsigned int* rental_count) {
+void create_rental(
+    BIKE* bike_array, unsigned int bike_count,
+    RENTAL* rentals_array, unsigned int* rental_count
+) {
     int choice = -1;
     char* selected_type = NULL;
     do {

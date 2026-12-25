@@ -11,7 +11,6 @@
   @return BIKE* Pointer to the dynamically allocated array of BIKE structs.
 */
 BIKE* install_bikes(unsigned int* bike_count, int mode) {
-    // Load from initial text file on first run, or from binary file on subsequent runs
     if (mode == INSTALL) {
         FILE* file = safe_fopen(BICICLETAS_INSTALATION_TXT, "r");
         BIKE* bike_array = create_bike_array(file, bike_count);
@@ -29,7 +28,8 @@ BIKE* install_bikes(unsigned int* bike_count, int mode) {
     }
 
     fread(bike_array, sizeof(BIKE), count, file);
-    // Clear stale fee pointers read from disk (rebuilt afterwards by link_bike_fees)
+    
+    // Set fee pointers as null (later set in link_bike_fees)
     for (unsigned int i = 0; i < count; i++) {
         bike_array[i].fee = NULL;
     }
@@ -51,7 +51,6 @@ void install_fees(
     FEE* btt_fee, FEE* estrada_fee,
     FEE* infantil_fee, FEE* eletrica_fee, int mode
 ) {
-    // Load from initial text file on first run, or from binary file on subsequent runs
     if (mode == INSTALL) {
         FILE* file = safe_fopen(TARIFARIO_INSTALATION_TXT, "r");
         create_fees(file, btt_fee, estrada_fee, infantil_fee, eletrica_fee);

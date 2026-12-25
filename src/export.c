@@ -127,7 +127,6 @@ void export_rentals(RENTAL* rental_array, unsigned int rental_count, int mode) {
 
     FILE* file = safe_fopen(path, "w");
 
-    // Write matching rentals to the file
     for (unsigned int i = 0; i < rental_count; i++) {
         if (mode != ALL_RENTALS && rental_array[i].open != mode) continue;
 

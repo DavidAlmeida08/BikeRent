@@ -46,9 +46,11 @@ void save_rentals(RENTAL* rental_array, unsigned int rentals_count) {
     FILE* rentals_file = safe_fopen(RENTALS_BIN, "wb");
 
     fwrite(&rentals_count, sizeof(unsigned int), 1, rentals_file);
+    
     // Write each rental struct followed by its bike ID so pointers can be rebuilt on load
     for (unsigned int i = 0; i < rentals_count; i++) {
-        int bike_id = (rental_array[i].bike != NULL) ? rental_array[i].bike->id : 0;
+        int bike_id = rental_array[i].bike->id;
+        
         fwrite(&rental_array[i], sizeof(RENTAL), 1, rentals_file);
         fwrite(&bike_id, sizeof(int), 1, rentals_file);
     }

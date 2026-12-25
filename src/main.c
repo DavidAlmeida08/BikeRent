@@ -57,7 +57,7 @@ int main(void) {
         scanf("%d", &option);
 
         switch (option) {
-            // Save and exit
+            // Exit
             case 0:
                 break;
 

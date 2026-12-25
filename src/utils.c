@@ -103,21 +103,12 @@ RENTAL* find_rental_by_id(RENTAL* rental_array, unsigned int rental_count, int r
 */
 int is_valid_date(int day, int month, int year) {
     // Reject months outside 1-12
-    if (month < 1 || month > 12) {
-        return 0;
-    }
+    if (month < 1 || month > 12) return 0;
 
     int days_in_month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
-    //Verify if it is a leap year
-    if (month == 2 && ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))) {
-        days_in_month[1] = 29;
-    }
-
     // Validate day against the allowed range for the given month
-    if (day < 1 || day > days_in_month[month - 1]) {
-        return 0;
-    }
+    if (day < 1 || day > days_in_month[month - 1]) return 0;
 
     return 1;
 }
@@ -249,9 +240,7 @@ int count_days(DATE* start, DATE* end) {
 */
 int rental_duration_minutes(RENTAL* rental) {
     int days = count_days(&rental->date, &rental->end_date);
-    if (days < 0) {
-        return -1;
-    }
+    if (days < 0) return -1;
 
     // Convert start and end times to minutes and compute total rental duration
     int start_minutes = rental->start_time.hour * 60 + rental->start_time.minute;

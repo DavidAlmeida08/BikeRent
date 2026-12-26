@@ -79,9 +79,7 @@ void list_bikes(BIKE* bike_array, unsigned int bike_count) {
         unsigned int end = start + BIKES_PER_PAGE;
         
         // If bikes registred are less than bikes per page
-        if (end > bike_count) {
-            end = bike_count;
-        }
+        if (end > bike_count) end = bike_count;
 
         printf("\n--- Bicicletas (Pagina %u/%u) ---\n", page + 1, total_pages);
 

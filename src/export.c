@@ -140,13 +140,13 @@ void export_rentals(RENTAL* rental_array, unsigned int rental_count, int mode) {
             rental_array[i].start_time.minute
         );
 
-        if (rental_array[i].open == RENTAL_OPEN) {
+        if (rental_array[i].open == RENTAL_OPEN) 
             fprintf(file, "Fim: Em curso (--:--)\n");
 
-        } else if (rental_array[i].open == RENTAL_CANCELLED) {
+        else if (rental_array[i].open == RENTAL_CANCELLED) 
             fprintf(file, "Estado: Cancelado\n");
             
-        } else {
+        else 
             fprintf(file, "Fim: %02d/%02d/%04d %02d:%02d\n",
                 rental_array[i].end_date.day,
                 rental_array[i].end_date.month,
@@ -154,7 +154,6 @@ void export_rentals(RENTAL* rental_array, unsigned int rental_count, int mode) {
                 rental_array[i].end_time.hour,
                 rental_array[i].end_time.minute
             );
-        }
     }
 
     fclose(file);

@@ -70,9 +70,8 @@ void print_menu(void) {
   @return BIKE* Pointer to the matching BIKE struct, or NULL if invalid/out of bounds.
 */
 BIKE* find_bike_by_id(BIKE* bike_array, unsigned int bike_count, int bike_id) {
-    if ((unsigned int)bike_id <= bike_count && bike_array[bike_id - 1].id == bike_id) {
+    if ((unsigned int)bike_id <= bike_count && bike_array[bike_id - 1].id == bike_id) 
         return &bike_array[bike_id - 1];
-    }
 
     // Return NULL if not found
     return NULL;
@@ -86,9 +85,8 @@ BIKE* find_bike_by_id(BIKE* bike_array, unsigned int bike_count, int bike_id) {
   @return RENTAL* Pointer to the matching RENTAL struct, or NULL if not found.
 */
 RENTAL* find_rental_by_id(RENTAL* rental_array, unsigned int rental_count, int rental_id) {
-    if ((unsigned int)rental_id <= rental_count && rental_array[rental_id - 1].id == rental_id) {
+    if ((unsigned int)rental_id <= rental_count && rental_array[rental_id - 1].id == rental_id) 
         return &rental_array[rental_id - 1];
-    }
 
     // Return NULL if not found
     return NULL;
@@ -102,10 +100,14 @@ RENTAL* find_rental_by_id(RENTAL* rental_array, unsigned int rental_count, int r
   @return int 1 if the date is valid, 0 otherwise.
 */
 int is_valid_date(int day, int month, int year) {
-    // Reject months outside 1-12
-    if (month < 1 || month > 12) return 0;
+    // Reject invalid years and months outside 1-12
+    if (year <= 0 || month < 1 || month > 12) return 0;
 
     int days_in_month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    // Adjust February to 29 days on leap years
+    if (month == 2 && ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))) 
+        days_in_month[1] = 29;
 
     // Validate day against the allowed range for the given month
     if (day < 1 || day > days_in_month[month - 1]) return 0;
@@ -127,9 +129,7 @@ DATE read_date(void) {
         scanf("%d/%d/%d", &date.day, &date.month, &date.year);
 
         valid_date = is_valid_date(date.day, date.month, date.year);
-        if (!valid_date) {
-            printf("Data invalida. Tente novamente.\n");
-        }
+        if (!valid_date) printf("Data invalida. Tente novamente.\n");
 
     } while (!valid_date);
 
@@ -151,9 +151,7 @@ TIME read_time(void) {
 
         valid_time = (time.hour >= MIN_HOUR && time.hour <= MAX_HOUR &&
                       time.minute >= MIN_MINUTE && time.minute <= MAX_MINUTE);
-        if (!valid_time) {
-            printf("Hora invalida. Tente novamente (00:00 a 23:59).\n");
-        }
+        if (!valid_time) {printf("Hora invalida. Tente novamente (00:00 a 23:59).\n");}
 
     } while (!valid_time);
 
@@ -171,10 +169,8 @@ int read_id(void) {
     do {
         printf("Introduza o ID: ");
         scanf("%d", &id);
+        if (id < 1) {printf("ID invalido. Deve ser maior ou igual a 1.\n");}
 
-        if (id < 1) {
-            printf("ID invalido. Deve ser maior ou igual a 1.\n");
-        }
     } while (id < 1);
 
     return id;

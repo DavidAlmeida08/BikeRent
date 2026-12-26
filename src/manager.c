@@ -23,16 +23,13 @@ BIKE* install_bikes(unsigned int* bike_count, int mode) {
 
     unsigned int count = 0;
     fread(&count, sizeof(unsigned int), 1, file);
-    if (count > MAX_CAPACITY) {
-        count = MAX_CAPACITY;
-    }
+    if (count > MAX_CAPACITY) count = MAX_CAPACITY;
 
     fread(bike_array, sizeof(BIKE), count, file);
     
     // Set fee pointers as null (later set in link_bike_fees)
-    for (unsigned int i = 0; i < count; i++) {
+    for (unsigned int i = 0; i < count; i++) 
         bike_array[i].fee = NULL;
-    }
 
     *bike_count = count;
     fclose(file);
@@ -123,22 +120,15 @@ void create_fees(
     float daily = 0.0f;
 
     while (fgets(line, sizeof(line), instalation_file) != NULL) {
-        if (sscanf(line, "%s %f %f", type, &hourly, &daily) != 3) {
-            continue;
-        }
+        if (sscanf(line, "%s %f %f", type, &hourly, &daily) != 3) continue;
 
         // Chose target based on type read in the file
         FEE* target = NULL;
-        if (strcmp(type, "BTT") == 0) {
-            target = btt_fee;
-        } else if (strcmp(type, "ESTRADA") == 0) {
-            target = estrada_fee;
-        } else if (strcmp(type, "INFANTIL") == 0) {
-            target = infantil_fee;
-        } else if (strcmp(type, "ELETRICA") == 0) {
-            target = eletrica_fee;
-        }
-
+        if (strcmp(type, "BTT") == 0) target = btt_fee;
+        else if (strcmp(type, "ESTRADA") == 0) target = estrada_fee;
+        else if (strcmp(type, "INFANTIL") == 0) target = infantil_fee;
+        else if (strcmp(type, "ELETRICA") == 0) target = eletrica_fee;
+        
         // Set struct fields with the values from the file
         if (target != NULL) {
             target->hourly_price = hourly;

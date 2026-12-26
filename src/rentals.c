@@ -21,9 +21,7 @@ RENTAL* get_rentals_from_instalation(
 
     for (unsigned int i = 0; i < bike_count; i++) {
        
-        if (count >= MAX_RENTAL_CAPACITY) {
-            break;
-        }
+        if (count >= MAX_RENTAL_CAPACITY) break;
 
         if (bike_array[i].state == 'A') {
             arr[count].id = (int)(count + 1);
@@ -69,9 +67,7 @@ RENTAL* get_rentals_from_data(
 
     unsigned int count = 0;
     fread(&count, sizeof(unsigned int), 1, rentals_file);
-    if (count > MAX_RENTAL_CAPACITY) {
-        count = MAX_RENTAL_CAPACITY;
-    }
+    if (count > MAX_RENTAL_CAPACITY) count = MAX_RENTAL_CAPACITY;
 
     // Read each rental struct and its saved bike_id, then rebuild the bike pointer
     for (unsigned int i = 0; i < count; i++) {
@@ -218,11 +214,11 @@ void finish_rental(RENTAL* rentals_array, unsigned int rental_count) {
 
         if (days < 0 || total_minutes <= 0) {
             printf("A data/hora de devolucao deve ser posterior ao inicio (%02d/%02d/%04d %02d:%02d).\n",
-                target->date.day, target->date.month, target->date.year,
-                target->start_time.hour, target->start_time.minute);
-        } else {
-            valid_end = 1;
-        }
+            target->date.day, target->date.month, target->date.year,
+            target->start_time.hour, target->start_time.minute);
+
+        } else valid_end = 1;
+
     } while (!valid_end);
 
     target->end_date = end_date;
@@ -287,9 +283,8 @@ float pay_amount(RENTAL* rental) {
         amount = rental->bike->fee->hourly_price * (float)hours;
 
         // Apply long-term discount
-        if (hours >= DISCOUNT_MIN_HOURS) {
+        if (hours >= DISCOUNT_MIN_HOURS) 
             amount -= amount * ((float)LONG_TERM_DISCOUNT / 100.0f);
-        }
 
     } else {
         // Calculate billed days (rounded up)

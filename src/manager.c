@@ -161,12 +161,12 @@ void bike_to_maintenence(BIKE* bike_array, unsigned int bike_count) {
         return;
     }
 
-    char reason[100] = "";
-    printf("Introduza o motivo da manutencao: ");
-    scanf(" %99[^\n]", reason);
+    char reason = '\0';
+    printf("Introduza o motivo da manutencao (a - avaria | r - revisao | o - outro): ");
+    scanf(" %c", &reason);
 
     target->state = 'M';
-    printf("Bicicleta #%d marcada para manutencao com sucesso (%s)\n", bike_id, reason);
+    printf("Bicicleta #%d marcada para manutencao com sucesso\n", bike_id);
 }
 
 /**

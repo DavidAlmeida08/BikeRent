@@ -23,12 +23,11 @@ Através da fórmula fornecida pelos docentes, foi possível calcular os parâme
 - Média = (35091 + 35092 + 35094) / 3 ≈ 35092,33, que dá **35092**
 - NN = 35092 % 100 = **92**
 
-CAPACIDADE_MAX
-    30 + (NN % 5) × 10 = 30 + 2 × 10 | **50** -- 'MAX_CAPACITY' |
-LIMIAR_DIARIO (horas)
-     6 + (NN % 3) = 6 + 2 | **8** -- 'DAILY_LIMIT' |
-DESCONTO_LONGA_DURACAO (%)
-     5 + (NN % 4) × 5 = 5 + 0 × 5 | **5** -- 'LONG_TERM_DISCOUNT' |
+| Parâmetro | Cálculo | Valor | Constante |
+| :--- | :--- | :---: | :--- |
+| **CAPACIDADE_MAX** | `30 + (NN % 5) × 10 = 30 + 2 × 10` | **50** | `MAX_CAPACITY` |
+| **LIMIAR_DIARIO (horas)** | `6 + (NN % 3) = 6 + 2` | **8** | `DAILY_LIMIT` |
+| **DESCONTO_LONGA_DURACAO (%)** | `5 + (NN % 4) × 5 = 5 + 0 × 5` | **5** | `LONG_TERM_DISCOUNT` |
 
 ## Parâmetros a utilizar
 
